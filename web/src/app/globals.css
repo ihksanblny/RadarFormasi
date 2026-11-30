@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background-color: #fffdf5;
+  background-image: radial-gradient(rgba(17, 17, 17, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: #111111;
+  caret-color: #111111;
+}
+
+::selection {
+  background-color: #ffe500;
+  color: #111111;
+}
+
+/* Neo-Brutalist chunky scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #111111 #fffdf5;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #fffdf5;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #111111;
+  border-radius: 4px;
+}
+
+:focus-visible {
+  outline: 3px solid #111111;
+  outline-offset: 2px;
+}

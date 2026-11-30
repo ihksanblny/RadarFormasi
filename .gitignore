@@ -3,6 +3,12 @@
 public/data/
 *.tmp
 
+# Next.js frontend
+web/node_modules/
+web/.next/
+web/out/
+web/.env*.local
+
 # Binaries & OS files
 *.exe
 .DS_Store

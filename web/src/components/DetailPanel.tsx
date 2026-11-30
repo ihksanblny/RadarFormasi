@@ -1,0 +1,355 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  AlertTriangle,
+  Briefcase,
+  CheckCircle2,
+  ExternalLink,
+  MapPin,
+  ShieldAlert,
+  X,
+} from "lucide-react";
+import { InstansiLogo } from "@/components/InstansiLogo";
+import { Badge } from "@/components/ui/badge";
+import {
+  formatNumber,
+  formatRupiahFull,
+  scoreBarColor,
+  skbLabel,
+  skbTone,
+  tierTone,
+} from "@/lib/format";
+import type { FormasiItem, PersyaratanRef } from "@/types/formasi";
+
+interface DetailPanelProps {
+  item: FormasiItem | null;
+  persyaratanRef: Record<string, PersyaratanRef>;
+  onCloseMobile?: () => void;
+}
+
+type TabKey = "ringkasan" | "syarat";
+
+export function DetailPanel({
+  item,
+  persyaratanRef,
+  onCloseMobile,
+}: DetailPanelProps) {
+  const [tab, setTab] = useState<TabKey>("ringkasan");
+
+  useEffect(() => {
+    setTab("ringkasan");
+  }, [item?.id]);
+
+  useEffect(() => {
+    if (!onCloseMobile) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onCloseMobile();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onCloseMobile]);
+
+  if (!item) {
+    return (
+      <div className="flex h-72 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#111111] bg-white p-8 text-center shadow-[5px_5px_0px_0px_#111111]">
+        <Briefcase className="h-9 w-9 stroke-[2.2] text-[#111111]" />
+        <p className="mt-3 font-display text-base font-bold text-[#111111]">
+          Pilih formasi di sebelah kiri
+        </p>
+        <p className="mt-1 max-w-xs text-xs font-medium text-neutral-600">
+          Klik salah satu kartu formasi untuk melihat rincian bobot SKB, indeks
+          persaingan, gaji, dan persyaratan administrasi.
+        </p>
+      </div>
+    );
+  }
+
+  const prodiList = (item.nama_pendidikan ?? "")
+    .split("|")
+    .map((p) => p.trim())
+    .filter(Boolean);
+
+  const syaratList = (item.persyaratan_ids ?? [])
+    .map((pid) => persyaratanRef[pid])
+    .filter(Boolean);
+
+  const reasonTags = (item.alasan_skor ?? "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  return (
+    <div className="overflow-hidden rounded-2xl border-2 border-[#111111] bg-white shadow-[6px_6px_0px_0px_#111111]">
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={item.id}
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -4 }}
+          transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+        >
+          {/* Header Strip Berwarna */}
+          <div className="border-b-2 border-[#111111] bg-[#c4b5fd] px-5 pt-5 pb-4">
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex min-w-0 items-start gap-3">
+                <InstansiLogo instansi={item.instansi} size="md" />
+                <div className="min-w-0">
+                  <span className="inline-block rounded-md border-[1.5px] border-[#111111] bg-white px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-[#111111] shadow-[2px_2px_0px_0px_#111111]">
+                    {item.instansi}
+                  </span>
+                  <h2 className="mt-2 font-display text-lg font-bold leading-snug tracking-[-0.02em] text-[#111111]">
+                    {item.nama_jabatan}
+                  </h2>
+                </div>
+              </div>
+              {onCloseMobile && (
+                <button
+                  type="button"
+                  onClick={onCloseMobile}
+                  aria-label="Tutup detail"
+                  className="rounded-lg border-2 border-[#111111] bg-white p-1.5 text-[#111111] shadow-[2px_2px_0px_0px_#111111] hover:bg-[#ffe500]"
+                >
+                  <X className="h-4 w-4 stroke-[2.5]" />
+                </button>
+              )}
+            </div>
+
+            <p className="mt-2 flex items-start gap-1.5 text-xs font-semibold leading-relaxed text-[#111111]/85">
+              <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 stroke-[2.5]" />
+              <span>{item.lokasi_formasi}</span>
+            </p>
+
+            {/* Neo-Brutalist Tab Switcher */}
+            <div className="mt-4 grid grid-cols-2 gap-2">
+              {[
+                { id: "ringkasan" as const, label: "Ringkasan & SKB" },
+                {
+                  id: "syarat" as const,
+                  label: `Prodi (${prodiList.length}) & Syarat (${syaratList.length})`,
+                },
+              ].map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setTab(t.id)}
+                  className={`cursor-pointer rounded-lg border-2 border-[#111111] py-2 text-xs font-extrabold transition-all ${
+                    tab === t.id
+                      ? "bg-[#ffe500] text-[#111111] shadow-[3px_3px_0px_0px_#111111]"
+                      : "bg-white text-[#111111] hover:bg-[#fff9cc]"
+                  }`}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Konten Tab */}
+          <div className="max-h-[58dvh] space-y-5 overflow-y-auto px-4 py-4 text-sm sm:px-5 sm:py-5 lg:max-h-[calc(100vh-20rem)]">
+            {tab === "ringkasan" ? (
+              <>
+                {/* Chunky Competition Meter */}
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-extrabold uppercase tracking-wide text-[#111111]">
+                      Indeks Persaingan
+                    </span>
+                    <Badge tone={tierTone(item.tingkat_persaingan)}>
+                      <span className="font-mono tabular-nums">
+                        {item.skor_persaingan}/100
+                      </span>
+                      <span>· {item.tingkat_persaingan}</span>
+                    </Badge>
+                  </div>
+
+                  <div className="mt-2.5 h-4 w-full overflow-hidden rounded-lg border-2 border-[#111111] bg-[#fffdf5]">
+                    <motion.div
+                      initial={{ width: 0 }}
+                      animate={{ width: `${item.skor_persaingan}%` }}
+                      transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                      className={`h-full border-r-2 border-[#111111] ${scoreBarColor(
+                        item.tingkat_persaingan
+                      )}`}
+                    />
+                  </div>
+
+                  {reasonTags.length > 0 && (
+                    <div className="mt-3 flex flex-wrap gap-1.5">
+                      {reasonTags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-md border-[1.5px] border-[#111111] bg-[#fffdf5] px-2 py-0.5 text-[11px] font-bold text-[#111111]"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* Skema SKB */}
+                <div className="border-t-2 border-dashed border-neutral-300 pt-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-extrabold uppercase tracking-wide text-[#111111]">
+                      Skema SKB
+                    </span>
+                    <Badge tone={skbTone(item.skb_type)}>
+                      {skbLabel(item.skb_type)}
+                    </Badge>
+                  </div>
+
+                  {item.cat_weight_pct && (
+                    <p className="mt-2 font-mono text-xs font-bold text-neutral-800">
+                      Bobot CAT BKN {item.cat_weight_pct}%
+                      {item.non_cat_weight_pct && item.non_cat_weight_pct !== "0"
+                        ? ` · SKB Tambahan ${item.non_cat_weight_pct}%`
+                        : " (100% murni CAT)"}
+                    </p>
+                  )}
+
+                  {item.non_cat_components && (
+                    <div className="mt-3 flex items-start gap-2 rounded-xl border-2 border-[#111111] bg-[#fdba74]/45 px-3.5 py-2.5 text-xs text-[#111111]">
+                      <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 stroke-[2.5]" />
+                      <div>
+                        <p className="font-extrabold">SKB Tambahan Non-CAT</p>
+                        <p className="mt-0.5 font-medium leading-relaxed">
+                          {item.non_cat_components}
+                        </p>
+                      </div>
+                    </div>
+                  )}
+
+                  {item.eliminatory_tests && (
+                    <div className="mt-2.5 flex items-start gap-2 rounded-xl border-2 border-[#111111] bg-[#ff8fa3]/45 px-3.5 py-2.5 text-xs text-[#111111]">
+                      <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 stroke-[2.5]" />
+                      <div>
+                        <p className="font-extrabold">Sistem Gugur (Wajib MS)</p>
+                        <p className="mt-0.5 font-medium leading-relaxed">
+                          {item.eliminatory_tests}
+                        </p>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* Info Pokok */}
+                <dl className="grid grid-cols-2 gap-3 border-t-2 border-dashed border-neutral-300 pt-4 text-xs">
+                  <div className="rounded-xl border-2 border-[#111111] bg-[#fffdf5] p-3">
+                    <dt className="font-bold uppercase tracking-wide text-neutral-500">
+                      Kebutuhan
+                    </dt>
+                    <dd className="mt-1 font-mono text-sm font-extrabold text-[#111111]">
+                      {formatNumber(item.jumlah)} kursi
+                    </dd>
+                    <dd className="mt-0.5 text-[11px] font-bold text-neutral-600">
+                      {item.jenis_formasi}
+                    </dd>
+                  </div>
+
+                  <div className="rounded-xl border-2 border-[#111111] bg-[#fffdf5] p-3">
+                    <dt className="font-bold uppercase tracking-wide text-neutral-500">
+                      Batas Usia
+                    </dt>
+                    <dd className="mt-1 font-mono text-sm font-extrabold text-[#111111]">
+                      {item.usia_min} – {item.usia_max} thn
+                    </dd>
+                    <dd className="mt-0.5 font-mono text-[11px] font-bold text-neutral-600">
+                      {item.jabatan_kode}
+                    </dd>
+                  </div>
+
+                  <div className="col-span-2 rounded-xl border-2 border-[#111111] bg-[#86efac]/45 p-3">
+                    <dt className="font-bold uppercase tracking-wide text-neutral-700">
+                      Estimasi Penghasilan
+                    </dt>
+                    <dd className="mt-1 font-mono text-sm font-extrabold text-[#111111]">
+                      {item.penghasilan_min || item.penghasilan_max
+                        ? `${formatRupiahFull(
+                            item.penghasilan_min
+                          )} – ${formatRupiahFull(item.penghasilan_max)}`
+                        : "Tidak dicantumkan"}
+                    </dd>
+                  </div>
+                </dl>
+
+                {item.jobdesc && (
+                  <div className="border-t-2 border-dashed border-neutral-300 pt-4">
+                    <h4 className="text-xs font-extrabold uppercase tracking-wide text-[#111111]">
+                      Deskripsi Pekerjaan
+                    </h4>
+                    <p className="mt-1.5 text-xs font-medium leading-relaxed text-neutral-700">
+                      {item.jobdesc}
+                    </p>
+                  </div>
+                )}
+              </>
+            ) : (
+              <>
+                <div>
+                  <h4 className="text-xs font-extrabold uppercase tracking-wide text-[#111111]">
+                    Kualifikasi Pendidikan ({prodiList.length} prodi)
+                  </h4>
+                  {prodiList.length > 0 ? (
+                    <div className="mt-2.5 flex flex-wrap gap-1.5">
+                      {prodiList.map((prodi) => (
+                        <span
+                          key={prodi}
+                          className="rounded-md border-[1.5px] border-[#111111] bg-[#fffdf5] px-2.5 py-1 text-[11px] font-bold text-[#111111]"
+                        >
+                          {prodi}
+                        </span>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="mt-1.5 text-xs text-neutral-600">
+                      Tidak dicantumkan di portal SSCASN.
+                    </p>
+                  )}
+                </div>
+
+                <div className="border-t-2 border-dashed border-neutral-300 pt-4">
+                  <h4 className="text-xs font-extrabold uppercase tracking-wide text-[#111111]">
+                    Persyaratan Administrasi ({syaratList.length} dokumen)
+                  </h4>
+                  <ul className="mt-2.5 space-y-2.5">
+                    {syaratList.map((syarat, idx) => (
+                      <li
+                        key={idx}
+                        className="flex items-start gap-2.5 text-xs font-medium leading-relaxed text-neutral-800"
+                      >
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 stroke-[2.5] text-[#111111]" />
+                        <span>
+                          {syarat.nama}
+                          {syarat.mandatory === 1 && (
+                            <span className="ml-1.5 rounded border border-[#111111] bg-[#ff8fa3] px-1.5 py-0.5 text-[10px] font-extrabold text-[#111111]">
+                              WAJIB
+                            </span>
+                          )}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </>
+            )}
+          </div>
+
+          {/* CTA Footer (Safe area iOS/Android) */}
+          <div className="border-t-2 border-[#111111] bg-[#fffdf5] px-4 pt-3.5 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-5 sm:py-4">
+            <a
+              href="https://sscasn.bkn.go.id/daftar-formasi/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl border-2 border-[#111111] bg-[#ffe500] px-4 text-xs font-extrabold uppercase tracking-wide text-[#111111] shadow-[4px_4px_0px_0px_#111111] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_0px_#111111] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_#111111]"
+            >
+              <span>Daftar di Portal Resmi SSCASN BKN</span>
+              <ExternalLink className="h-4 w-4 stroke-[2.5]" />
+            </a>
+          </div>
+        </motion.div>
+      </AnimatePresence>
+    </div>
+  );
+}
