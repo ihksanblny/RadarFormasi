@@ -1,0 +1,54 @@
+name: Sync SSCASN CPNS 2026 Data
+
+on:
+  schedule:
+    # 20:30 UTC = 03:30 WIB setiap hari (jam trafik BKN paling sepi).
+    # Ganti ke "30 20 */2 * *" jika ingin setiap 2 hari sekali.
+    - cron: "30 20 * * *"
+  workflow_dispatch: # Bisa dijalankan manual dari tab Actions GitHub
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Run Go sync CLI
+        run: go run ./cmd/sync --out-dir public/data
+
+      - name: Publish static files to rolling GitHub Release (data-latest)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view data-latest >/dev/null 2>&1; then
+            gh release upload data-latest \
+              public/data/formasi_cpns_2026.json \
+              public/data/formasi_cpns_2026.csv \
+              public/data/meta.json \
+              --clobber
+          else
+            gh release create data-latest \
+              public/data/formasi_cpns_2026.json \
+              public/data/formasi_cpns_2026.csv \
+              public/data/meta.json \
+              --title "SSCASN CPNS 2026 Data (Latest)" \
+              --notes "Auto-updated daily at 03:30 WIB via GitHub Actions."
+          fi
+
+      # Opsional: Jika ingin langsung commit ke public/data/ agar Vercel/Netlify
+      # auto-redeploy tanpa external storage, hapus komentar di bawah ini:
+      # - name: Commit updated data to repo
+      #   run: |
+      #     git config user.name "github-actions[bot]"
+      #     git config user.email "github-actions[bot]@users.noreply.github.com"
+      #     git add public/data/
+      #     git diff --cached --quiet || (git commit -m "chore(data): sync SSCASN CPNS 2026" && git push)

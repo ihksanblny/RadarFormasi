@@ -1,0 +1,9 @@
+# Local cache & generated outputs
+.cache/
+public/data/
+*.tmp
+
+# Binaries & OS files
+*.exe
+.DS_Store
+Thumbs.db

@@ -1,0 +1,291 @@
+{
+  "metadata": {
+    "cycle": "CPNS 2026 (Seleksi CASN Nasional 2026)",
+    "updated_at": "2026-11-30",
+    "total_instansi": 18,
+    "notes": "Key 'instansi' cocok persis (exact match) dengan field 'instansi' pada endpoint https://api-rekrutmen.bkn.go.id/portal/api/spf."
+  },
+  "instansi": [
+    {
+      "instansi": "Kementerian Hukum",
+      "formasi_count": 53,
+      "kuota_total": 1297,
+      "skb_type": "CAT_ONLY",
+      "cat_weight_pct": 100,
+      "non_cat_weight_pct": 0,
+      "non_cat_components": [],
+      "eliminatory_tests": [],
+      "source_ref": "Pengumuman CPNS Kementerian Hukum TA 2026 (kemenkum.go.id)",
+      "notes": "Full CAT BKN (100 soal, 90 menit); tidak ada kesamaptaan/wawancara."
+    },
+    {
+      "instansi": "Badan Gizi Nasional",
+      "formasi_count": 552,
+      "kuota_total": 1618,
+      "skb_type": "CAT_ONLY",
+      "cat_weight_pct": 100,
+      "non_cat_weight_pct": 0,
+      "non_cat_components": [],
+      "eliminatory_tests": [],
+      "source_ref": "Pengumuman No. 001/PANSELNAS.BGN/XI/2026 (bgn.go.id)",
+      "notes": "Full CAT BKN (80-100 soal, 90 menit)."
+    },
+    {
+      "instansi": "Kementerian Koperasi",
+      "formasi_count": 274,
+      "kuota_total": 986,
+      "skb_type": "CAT_ONLY",
+      "cat_weight_pct": 100,
+      "non_cat_weight_pct": 0,
+      "non_cat_components": [],
+      "eliminatory_tests": [],
+      "source_ref": "Pengumuman No. 12/Pum/SM.KOP/2026 (kop.go.id)",
+      "notes": "Full CAT BKN; afirmasi tambahan nilai +10% maks SKB bagi peserta SDM KDKMP/KNMP dengan TPK >= 120."
+    },
+    {
+      "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "formasi_count": 173,
+      "kuota_total": 1049,
+      "skb_type": "CAT_ONLY",
+      "cat_weight_pct": 100,
+      "non_cat_weight_pct": 0,
+      "non_cat_components": [],
+      "eliminatory_tests": [],
+      "source_ref": "Pengumuman CPNS Kemendukbangga/BKKBN 2026 (kemendukbangga.go.id)",
+      "notes": "Difokuskan pada SKB CAT BKN murni tanpa wawancara/psikotes/kesamaptaan."
+    },
+    {
+      "instansi": "Kementerian Kehutanan",
+      "formasi_count": 3782,
+      "kuota_total": 70000,
+      "skb_type": "HYBRID_PER_JABATAN",
+      "cat_weight_pct": 70,
+      "non_cat_weight_pct": 30,
+      "non_cat_components": [
+        "Tes Kesamaptaan / Kebugaran Fisik (30%, khusus Polhut & Manggala Agni)"
+      ],
+      "eliminatory_tests": [
+        "Tes Kesehatan / Pengamatan Fisik (khusus Polhut & Manggala Agni)"
+      ],
+      "source_ref": "Pengumuman CPNS Kementerian Kehutanan 2026 (casn.kehutanan.go.id)",
+      "notes": "Polhut & Manggala Agni: CAT 70% + Kesamaptaan 30% (gugur) + Kesehatan. Jabatan non-fisik umumnya CAT 100%. Ada tambahan nilai sertifikat kompetensi 10%."
+    },
+    {
+      "instansi": "Kementerian Agama",
+      "formasi_count": 2319,
+      "kuota_total": 5840,
+      "skb_type": "CAT_PLUS_NON_CAT",
+      "cat_weight_pct": 50,
+      "non_cat_weight_pct": 50,
+      "non_cat_components": [
+        "Praktik dan Sikap Kerja Berwawasan Moderasi Beragama (40%)",
+        "Wawancara Wawasan Moderasi Beragama (10%)"
+      ],
+      "eliminatory_tests": [],
+      "source_ref": "Pengumuman CPNS Kemenag 2026 (casn.kemenag.go.id)",
+      "notes": "Semua formasi menggabungkan CAT BKN 50% + Praktik/Sikap Kerja 40% + Wawancara Moderasi Beragama 10%."
+    },
+    {
+      "instansi": "Mahkamah Agung RI",
+      "formasi_count": 22,
+      "kuota_total": 4430,
+      "skb_type": "CAT_PLUS_NON_CAT",
+      "cat_weight_pct": 50,
+      "non_cat_weight_pct": 50,
+      "non_cat_components": [
+        "Calon Hakim/Analis Perkara Peradilan: Potensi Akademik Tertulis (25%) + Psikotes (15%) + Wawancara (10%, + baca kitab kuning utk Peradilan Agama)",
+        "Pengadministrasi Perkantoran/Petugas Pengamanan Persidangan: Kesamaptaan (30%, gugur) + Psikotes (10%) + Wawancara (10%)",
+        "Jabatan lainnya: Potensi Akademik bermuatan MA/Peradilan (40%) + Wawancara (10%)"
+      ],
+      "eliminatory_tests": [
+        "Kesamaptaan (sistem gugur, khusus Pengadministrasi Perkantoran / Petugas Pengamanan Persidangan)"
+      ],
+      "source_ref": "Pengumuman Sekretaris MA No. 34/SEK/PENG.KP1.1.2/XI/2026 (rekrutmen.mahkamahagung.go.id)",
+      "notes": "Bobot SKB Non-CAT berbeda berdasarkan 3 klaster jabatan."
+    },
+    {
+      "instansi": "Kementerian Pertanian",
+      "formasi_count": 1013,
+      "kuota_total": 2364,
+      "skb_type": "CAT_PLUS_NON_CAT",
+      "cat_weight_pct": 50,
+      "non_cat_weight_pct": 50,
+      "non_cat_components": [
+        "Tes Praktik Kerja",
+        "Wawancara"
+      ],
+      "eliminatory_tests": [],
+      "source_ref": "Pengumuman No. B-3728/KP.110/A2/11/2026 (casn.pertanian.go.id)",
+      "notes": "Menggabungkan SKB CAT BKN dengan SKB Non-CAT (Praktik Kerja & Wawancara); verifikasi bobot rinci per jabatan di PDF lampiran casn.pertanian.go.id."
+    },
+    {
+      "instansi": "Kementerian Kelautan dan Perikanan",
+      "formasi_count": 606,
+      "kuota_total": 2132,
+      "skb_type": "CAT_PLUS_NON_CAT",
+      "cat_weight_pct": 50,
+      "non_cat_weight_pct": 50,
+      "non_cat_components": [
+        "S2/S1/D4/Profesi (Non-Awak Kapal): Potensi & Kepribadian (10%) + SJT (20%) + Tes IQ (20%)",
+        "D3 & SMA/SMK (Non-Awak Kapal): Potensi & Kepribadian (20%) + SJT (30%)",
+        "Awak Kapal: Potensi & Kepribadian (20%) + Fisik & Kesamaptaan (30%)"
+      ],
+      "eliminatory_tests": [],
+      "source_ref": "Pengumuman No. B.1389/SJ/KP.310/XI/2026 (sdmao.kkp.go.id)",
+      "notes": "Ada tambahan nilai 10% dari maks SKB CAT bagi peserta SDM KDKMP/KNMP."
+    },
+    {
+      "instansi": "Badan Pengawasan Keuangan dan Pembangunan",
+      "formasi_count": 27,
+      "kuota_total": 2007,
+      "skb_type": "CAT_PLUS_NON_CAT",
+      "cat_weight_pct": 50,
+      "non_cat_weight_pct": 50,
+      "non_cat_components": [
+        "Psikotes (40% SKB / 24% total akhir, passing grade 61)",
+        "Wawancara (10% SKB / 6% total akhir)"
+      ],
+      "eliminatory_tests": [
+        "Psikotes (wajib memenuhi nilai ambang batas minimal 61)"
+      ],
+      "source_ref": "Pengumuman CPNS BPKP 2026 (rekrutmen.bpkp.go.id)",
+      "notes": "Psikotes berbobot besar dan bersifat menggugurkan bila di bawah 61."
+    },
+    {
+      "instansi": "Kementerian Keuangan",
+      "formasi_count": 158,
+      "kuota_total": 1915,
+      "skb_type": "CAT_PLUS_NON_CAT",
+      "cat_weight_pct": 50,
+      "non_cat_weight_pct": 50,
+      "non_cat_components": [
+        "Psikotes (~30%)",
+        "Wawancara & Tes Kesehatan/Kebugaran (TKK) (~20%)"
+      ],
+      "eliminatory_tests": [
+        "Tes Kesehatan dan Kebugaran (TKK) / Kesehatan (bersifat menggugurkan)"
+      ],
+      "source_ref": "Pengumuman CPNS Kemenkeu 2026 (rekrutmen.kemenkeu.go.id)",
+      "notes": "TKK/Kesehatan berlaku ketat terutama untuk unit operasional seperti Bea Cukai."
+    },
+    {
+      "instansi": "Kejaksaan Republik Indonesia",
+      "formasi_count": 30,
+      "kuota_total": 1660,
+      "skb_type": "CAT_PLUS_NON_CAT",
+      "cat_weight_pct": 50,
+      "non_cat_weight_pct": 50,
+      "non_cat_components": [
+        "Tes Praktik Kerja (25-40% tergantung formasi)",
+        "Wawancara (10-25%)",
+        "Kesamaptaan & Bela Diri (15%, khusus Penjaga Tahanan/pengamanan)"
+      ],
+      "eliminatory_tests": [
+        "Psikotes (MS/TMS)",
+        "Kesehatan Jiwa / MMPI (MS/TMS)",
+        "Kesehatan Fisik (MS/TMS)"
+      ],
+      "source_ref": "Pengumuman CPNS Kejaksaan RI (rekrutmen.kejaksaan.go.id)",
+      "notes": "Psikotes, Kesehatan Jiwa, dan Kesehatan Fisik tidak berbobot angka namun bersifat eliminasi (gugur jika TMS)."
+    },
+    {
+      "instansi": "Kementerian Hak Asasi Manusia",
+      "formasi_count": 16,
+      "kuota_total": 1000,
+      "skb_type": "CAT_PLUS_NON_CAT",
+      "cat_weight_pct": 50,
+      "non_cat_weight_pct": 50,
+      "non_cat_components": [
+        "Tes Praktik Kerja (40%)",
+        "Wawancara (10%)"
+      ],
+      "eliminatory_tests": [],
+      "source_ref": "Pengumuman No. SEK-1143.KP.02.01 TAHUN 2026 (kemenham.go.id)",
+      "notes": "Komposisi 50% CAT + 40% Praktik Kerja + 10% Wawancara."
+    },
+    {
+      "instansi": "Badan Pemeriksa Keuangan",
+      "formasi_count": 51,
+      "kuota_total": 952,
+      "skb_type": "CAT_PLUS_NON_CAT",
+      "cat_weight_pct": 50,
+      "non_cat_weight_pct": 50,
+      "non_cat_components": [
+        "Tes Psikologi Lanjutan / Psikotes (25%, gugur)",
+        "Tes Psikiatri / Kesehatan Jiwa (15%, gugur)",
+        "Wawancara Pengguna / User Interview (10%, tidak gugur)"
+      ],
+      "eliminatory_tests": [
+        "Tes Psikologi Lanjutan (passing grade / gugur)",
+        "Tes Psikiatri / Kesehatan Jiwa (gugur)"
+      ],
+      "source_ref": "Pengumuman CPNS BPK TA 2026 (rekrutmen-asn.bpk.go.id)",
+      "notes": "CAT BKN mencakup Kemampuan Umum & Kemampuan Khusus (total 50% SKB)."
+    },
+    {
+      "instansi": "Kepolisian Negara",
+      "formasi_count": 633,
+      "kuota_total": 750,
+      "skb_type": "CAT_PLUS_NON_CAT",
+      "cat_weight_pct": 70,
+      "non_cat_weight_pct": 30,
+      "non_cat_components": [
+        "Tes Psikologi Polri (30%)"
+      ],
+      "eliminatory_tests": [
+        "Pemeriksaan Kesehatan / Rikkes (MS/TMS)",
+        "Penelusuran Mental Kepribadian (PMK)"
+      ],
+      "source_ref": "Pengumuman CPNS Polri 2026 (polri.go.id)",
+      "notes": "Formasi PNS di lingkungan Polri; Rikkes bersifat eliminasi (gugur bila TMS)."
+    },
+    {
+      "instansi": "Kementerian Luar Negeri",
+      "formasi_count": 24,
+      "kuota_total": 285,
+      "skb_type": "CAT_PLUS_NON_CAT",
+      "cat_weight_pct": 50,
+      "non_cat_weight_pct": 50,
+      "non_cat_components": [
+        "Diplomat/Penata Kanselerai/PID: Tes Bahasa Asing (40%) + Esai & Wawancara Substansi (10%)",
+        "Non-Diplomat: Tes Esai (40%) + Wawancara Substansi (10%)"
+      ],
+      "eliminatory_tests": [
+        "Psikotes / Ujian Tulis Psikologi (sistem gugur)",
+        "Wawancara Psikolog/Psikiater (sistem gugur)",
+        "Tes Kesehatan Fisik & Psikis (sistem gugur)"
+      ],
+      "source_ref": "Pengumuman CPNS Kemenlu 2026 (e-casn.kemlu.go.id)",
+      "notes": "Syarat administrasi juga mensyaratkan sertifikat bahasa asing (misal TOEFL >= 550 / IELTS >= 6.5 untuk Diplomat)."
+    },
+    {
+      "instansi": "Badan Siber dan Sandi Negara",
+      "formasi_count": 2,
+      "kuota_total": 200,
+      "skb_type": "CAT_PLUS_NON_CAT",
+      "cat_weight_pct": 50,
+      "non_cat_weight_pct": 50,
+      "non_cat_components": [
+        "Psikotes / Seleksi Potensi & Wawancara (50%)"
+      ],
+      "eliminatory_tests": [
+        "Seleksi Kesehatan (sistem gugur)",
+        "Penelitian Personel / Litpers (sistem gugur)"
+      ],
+      "source_ref": "Pengumuman CPNS BSSN 2026 (bssn.go.id)",
+      "notes": "Kesehatan dan Litpers menerapkan sistem gugur."
+    },
+    {
+      "instansi": "Badan Pusat Statistik",
+      "formasi_count": 135,
+      "kuota_total": 7285,
+      "skb_type": "PENDING_VERIFICATION",
+      "cat_weight_pct": null,
+      "non_cat_weight_pct": null,
+      "non_cat_components": [],
+      "eliminatory_tests": [],
+      "source_ref": "casn.bps.go.id (belum merilis rincian bobot SKB 2026 per 30 Nov 2026)",
+      "notes": "Perlu verifikasi ulang setelah PDF pengumuman resmi CPNS BPS 2026 terbit."
+    }
+  ]
+}
