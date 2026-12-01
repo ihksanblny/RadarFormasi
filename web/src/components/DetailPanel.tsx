@@ -203,7 +203,7 @@ export function DetailPanel({
                     <Badge tone="yellow">{passingGrade.label}</Badge>
                   </div>
 
-                  <div className="grid grid-cols-4 divide-x-2 divide-[#111111] rounded-xl border-2 border-[#111111] bg-[#fffdf5] text-center shadow-[3px_3px_0px_0px_#111111]">
+                  <div className="grid grid-cols-4 divide-x-2 divide-[#111111] overflow-hidden rounded-xl border-2 border-[#111111] bg-[#fffdf5] text-center shadow-[3px_3px_0px_0px_#111111]">
                     <div className="px-2 py-2">
                       <p className="text-[10px] font-bold uppercase text-neutral-500">
                         TWK
