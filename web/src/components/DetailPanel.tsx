@@ -7,6 +7,7 @@ import {
   Briefcase,
   CheckCircle2,
   ExternalLink,
+  Info,
   MapPin,
   ShieldAlert,
   X,
@@ -21,6 +22,7 @@ import {
   skbTone,
   tierTone,
 } from "@/lib/format";
+import { getPassingGrade, getSKDBenchmark } from "@/lib/skd-benchmark";
 import type { FormasiItem, PersyaratanRef } from "@/types/formasi";
 
 interface DetailPanelProps {
@@ -79,6 +81,9 @@ export function DetailPanel({
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean);
+
+  const passingGrade = getPassingGrade(item.jenis_formasi);
+  const skd2024 = getSKDBenchmark(item.instansi);
 
   return (
     <div className="overflow-hidden rounded-2xl border-2 border-[#111111] bg-white shadow-[6px_6px_0px_0px_#111111]">
@@ -187,6 +192,111 @@ export function DetailPanel({
                       ))}
                     </div>
                   )}
+                </div>
+
+                {/* Passing Grade Resmi & Riwayat SKD 2024 */}
+                <div className="space-y-3 border-t-2 border-dashed border-neutral-300 pt-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-extrabold uppercase tracking-wide text-[#111111]">
+                      Passing Grade SKD (Resmi)
+                    </span>
+                    <Badge tone="yellow">{passingGrade.label}</Badge>
+                  </div>
+
+                  <div className="grid grid-cols-4 divide-x-2 divide-[#111111] rounded-xl border-2 border-[#111111] bg-[#fffdf5] text-center shadow-[3px_3px_0px_0px_#111111]">
+                    <div className="px-2 py-2">
+                      <p className="text-[10px] font-bold uppercase text-neutral-500">
+                        TWK
+                      </p>
+                      <p className="mt-0.5 font-mono text-sm font-extrabold text-[#111111]">
+                        {passingGrade.twk ?? "—"}
+                      </p>
+                    </div>
+                    <div className="px-2 py-2">
+                      <p className="text-[10px] font-bold uppercase text-neutral-500">
+                        TIU
+                      </p>
+                      <p className="mt-0.5 font-mono text-sm font-extrabold text-[#111111]">
+                        {passingGrade.tiu}
+                      </p>
+                    </div>
+                    <div className="px-2 py-2">
+                      <p className="text-[10px] font-bold uppercase text-neutral-500">
+                        TKP
+                      </p>
+                      <p className="mt-0.5 font-mono text-sm font-extrabold text-[#111111]">
+                        {passingGrade.tkp ?? "—"}
+                      </p>
+                    </div>
+                    <div className="bg-[#ffe500]/60 px-2 py-2">
+                      <p className="text-[10px] font-bold uppercase text-neutral-700">
+                        Min Total
+                      </p>
+                      <p className="mt-0.5 font-mono text-sm font-extrabold text-[#111111]">
+                        {passingGrade.kumulatif}
+                      </p>
+                    </div>
+                  </div>
+                  <p className="text-[11px] font-medium leading-relaxed text-neutral-600">
+                    {passingGrade.note}
+                  </p>
+
+                  {/* Riwayat SKD 2024 Instansi */}
+                  <div className="rounded-xl border-2 border-[#111111] bg-white p-3">
+                    <div className="flex flex-wrap items-center justify-between gap-1.5">
+                      <span className="text-[11px] font-extrabold uppercase tracking-wide text-[#111111]">
+                        Riwayat Batas Lolos SKD 2024
+                      </span>
+                      {skd2024.status === "VERIFIED_2024" && (
+                        <Badge tone="sky">Data 2024</Badge>
+                      )}
+                      {skd2024.status === "EX_SPLIT_2024" && (
+                        <Badge tone="lavender">Ref. Pra-Pemekaran</Badge>
+                      )}
+                      {skd2024.status === "NO_DATA_2024" && (
+                        <Badge tone="neutral">Belum Tersedia</Badge>
+                      )}
+                    </div>
+
+                    {skd2024.status !== "NO_DATA_2024" ? (
+                      <>
+                        <div className="mt-2.5 grid grid-cols-3 gap-2 text-center">
+                          <div className="rounded-lg border-[1.5px] border-[#111111] bg-[#86efac]/50 px-2 py-1.5">
+                            <p className="text-[10px] font-bold uppercase text-neutral-700">
+                              Terendah
+                            </p>
+                            <p className="font-mono text-sm font-extrabold text-[#111111]">
+                              {skd2024.terendah_lolos}
+                            </p>
+                          </div>
+                          <div className="rounded-lg border-[1.5px] border-[#111111] bg-[#7dd3fc]/50 px-2 py-1.5">
+                            <p className="text-[10px] font-bold uppercase text-neutral-700">
+                              Median
+                            </p>
+                            <p className="font-mono text-sm font-extrabold text-[#111111]">
+                              {skd2024.median_lolos}
+                            </p>
+                          </div>
+                          <div className="rounded-lg border-[1.5px] border-[#111111] bg-[#ff8fa3]/50 px-2 py-1.5">
+                            <p className="text-[10px] font-bold uppercase text-neutral-700">
+                              Tertinggi
+                            </p>
+                            <p className="font-mono text-sm font-extrabold text-[#111111]">
+                              {skd2024.tertinggi_lolos}
+                            </p>
+                          </div>
+                        </div>
+                        <p className="mt-2 text-[11px] font-medium leading-relaxed text-neutral-600">
+                          {skd2024.catatan}
+                        </p>
+                      </>
+                    ) : (
+                      <div className="mt-2 flex items-start gap-2 rounded-lg bg-[#fffdf5] p-2.5 text-[11px] font-medium leading-relaxed text-neutral-700">
+                        <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 stroke-[2.5] text-[#111111]" />
+                        <span>{skd2024.catatan}</span>
+                      </div>
+                    )}
+                  </div>
                 </div>
 
                 {/* Skema SKB */}

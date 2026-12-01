@@ -1,0 +1,208 @@
+export interface PassingGradeRule {
+  label: string;
+  twk: number | null;
+  tiu: number;
+  tkp: number | null;
+  kumulatif: number;
+  note: string;
+}
+
+export interface SKDBenchmark {
+  status: "VERIFIED_2024" | "EX_SPLIT_2024" | "NO_DATA_2024";
+  terendah_lolos: number | null;
+  median_lolos: number | null;
+  tertinggi_lolos: number | null;
+  catatan: string;
+}
+
+/**
+ * Nilai Ambang Batas (Passing Grade) SKD Resmi mengacu KepmenPAN-RB No. 321 Tahun 2024.
+ * Skor maksimal nasional SKD = 550 (TWK 150, TIU 175, TKP 225).
+ */
+export function getPassingGrade(jenisFormasi: string): PassingGradeRule {
+  const jf = (jenisFormasi || "UMUM").toUpperCase();
+
+  if (jf.includes("LULUSAN TERBAIK") || jf.includes("CUMLAUDE")) {
+    return {
+      label: "Lulusan Terbaik (Cumlaude)",
+      twk: null,
+      tiu: 85,
+      tkp: null,
+      kumulatif: 311,
+      note: "Tanpa ambang batas individual TWK & TKP; wajib kumulatif ≥ 311 dan TIU ≥ 85.",
+    };
+  }
+
+  if (jf.includes("DISABILITAS")) {
+    return {
+      label: "Penyandang Disabilitas",
+      twk: null,
+      tiu: 60,
+      tkp: null,
+      kumulatif: 286,
+      note: "Wajib nilai kumulatif ≥ 286 dan TIU ≥ 60.",
+    };
+  }
+
+  if (jf.includes("PAPUA") || jf.includes("KALIMANTAN")) {
+    return {
+      label: "Putra/Putri Papua",
+      twk: null,
+      tiu: 60,
+      tkp: null,
+      kumulatif: 286,
+      note: "Wajib nilai kumulatif ≥ 286 dan TIU ≥ 60.",
+    };
+  }
+
+  return {
+    label: "Formasi Umum",
+    twk: 65,
+    tiu: 80,
+    tkp: 166,
+    kumulatif: 311,
+    note: "Wajib memenuhi ketiga subtes (TWK ≥ 65, TIU ≥ 80, TKP ≥ 166) dan masuk 3× kuota.",
+  };
+}
+
+// Disinkronkan dari data/skd_benchmark_2024.json (hanya angka terverifikasi, tanpa angka karangan)
+const BENCHMARK_2024: Record<string, SKDBenchmark> = {
+  "Kementerian Keuangan": {
+    status: "VERIFIED_2024",
+    terendah_lolos: 290,
+    median_lolos: 389,
+    tertinggi_lolos: 440,
+    catatan: "Rekap 63 formasi CPNS Kemenkeu 2024 (32 formasi tembus di bawah skor 400).",
+  },
+  "Badan Pengawasan Keuangan dan Pembangunan": {
+    status: "VERIFIED_2024",
+    terendah_lolos: 308,
+    median_lolos: 398,
+    tertinggi_lolos: 450,
+    catatan: "Rekap 23 formasi CPNS BPKP 2024 (12 formasi tembus di bawah skor 400).",
+  },
+  "Kementerian Pertanian": {
+    status: "VERIFIED_2024",
+    terendah_lolos: 294,
+    median_lolos: 376,
+    tertinggi_lolos: 460,
+    catatan: "Rekap 811 formasi CPNS Kementan 2024 (482 formasi tembus di bawah skor 400).",
+  },
+  "Badan Pemeriksa Keuangan": {
+    status: "VERIFIED_2024",
+    terendah_lolos: 321,
+    median_lolos: 401,
+    tertinggi_lolos: 435,
+    catatan: "Rekap batas lolos SKB CPNS BPK 2024 (skor tertinggi individu tercatat hingga 483).",
+  },
+  "Kejaksaan Republik Indonesia": {
+    status: "VERIFIED_2024",
+    terendah_lolos: 286,
+    median_lolos: 324,
+    tertinggi_lolos: 412,
+    catatan: "Rekap batas lolos SKB CPNS Kejaksaan 2024 (Jaksa/S-1 Hukum umumnya ~398–412).",
+  },
+  "Mahkamah Agung RI": {
+    status: "VERIFIED_2024",
+    terendah_lolos: 333,
+    median_lolos: 377,
+    tertinggi_lolos: 391,
+    catatan: "Rekap batas lolos SKB CPNS Mahkamah Agung 2024.",
+  },
+  "Kementerian Agama": {
+    status: "VERIFIED_2024",
+    terendah_lolos: 286,
+    median_lolos: 360,
+    tertinggi_lolos: 452,
+    catatan: "Rekap batas lolos SKB CPNS Kemenag 2024 (rekor individu nasional 2024: 509).",
+  },
+  "Kementerian Luar Negeri": {
+    status: "VERIFIED_2024",
+    terendah_lolos: 328,
+    median_lolos: 414,
+    tertinggi_lolos: 441,
+    catatan: "Rekap batas lolos SKB CPNS Kemenlu 2024 (kisaran median 405–424; tertinggi individu 458).",
+  },
+  "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional": {
+    status: "VERIFIED_2024",
+    terendah_lolos: 302,
+    median_lolos: 361,
+    tertinggi_lolos: 455,
+    catatan: "Rekap batas lolos SKB CPNS BKKBN 2024.",
+  },
+  "Kementerian Hukum": {
+    status: "EX_SPLIT_2024",
+    terendah_lolos: 286,
+    median_lolos: 365,
+    tertinggi_lolos: 427,
+    catatan: "Mengacu data Kemenkumham CPNS 2024 sebelum pemekaran kementerian (skor tertinggi regional 478).",
+  },
+  "Kementerian Hak Asasi Manusia": {
+    status: "EX_SPLIT_2024",
+    terendah_lolos: 286,
+    median_lolos: 365,
+    tertinggi_lolos: 427,
+    catatan: "Mengacu data Kemenkumham CPNS 2024 sebelum pemekaran kementerian.",
+  },
+  "Badan Gizi Nasional": {
+    status: "NO_DATA_2024",
+    terendah_lolos: null,
+    median_lolos: null,
+    tertinggi_lolos: null,
+    catatan: "Instansi baru — belum memiliki riwayat data nilai SKD CPNS 2024.",
+  },
+  "Kementerian Kehutanan": {
+    status: "NO_DATA_2024",
+    terendah_lolos: null,
+    median_lolos: null,
+    tertinggi_lolos: null,
+    catatan: "Hasil pemekaran KLHK — belum tersedia rekapitulasi terverifikasi nilai SKD khusus Kemenhut 2024.",
+  },
+  "Kementerian Koperasi": {
+    status: "NO_DATA_2024",
+    terendah_lolos: null,
+    median_lolos: null,
+    tertinggi_lolos: null,
+    catatan: "Hasil pemekaran KemenkopUKM — belum tersedia rekapitulasi terverifikasi nilai SKD khusus Kemenkop 2024.",
+  },
+  "Badan Pusat Statistik": {
+    status: "NO_DATA_2024",
+    terendah_lolos: null,
+    median_lolos: null,
+    tertinggi_lolos: null,
+    catatan: "Belum tersedia rekapitulasi agregat terverifikasi nilai SKD CPNS BPS 2024.",
+  },
+  "Kementerian Kelautan dan Perikanan": {
+    status: "NO_DATA_2024",
+    terendah_lolos: null,
+    median_lolos: null,
+    tertinggi_lolos: null,
+    catatan: "Belum tersedia rekapitulasi agregat terverifikasi nilai SKD CPNS KKP 2024.",
+  },
+  "Kepolisian Negara": {
+    status: "NO_DATA_2024",
+    terendah_lolos: null,
+    median_lolos: null,
+    tertinggi_lolos: null,
+    catatan: "Belum tersedia rekapitulasi agregat terverifikasi nilai SKD CPNS Polri 2024.",
+  },
+  "Badan Siber dan Sandi Negara": {
+    status: "NO_DATA_2024",
+    terendah_lolos: null,
+    median_lolos: null,
+    tertinggi_lolos: null,
+    catatan: "Belum tersedia rekapitulasi agregat terverifikasi nilai SKD CPNS BSSN 2024.",
+  },
+};
+
+export function getSKDBenchmark(instansi: string): SKDBenchmark {
+  return (
+    BENCHMARK_2024[instansi] ?? {
+      status: "NO_DATA_2024",
+      terendah_lolos: null,
+      median_lolos: null,
+      tertinggi_lolos: null,
+      catatan: "Belum tersedia rekapitulasi publik nilai SKD CPNS 2024 untuk instansi ini.",
+    }
+  );
+}
