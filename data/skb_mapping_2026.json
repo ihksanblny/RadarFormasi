@@ -1,8 +1,8 @@
 {
   "metadata": {
     "cycle": "CPNS 2026 (Seleksi CASN Nasional 2026)",
-    "updated_at": "2026-11-30",
-    "total_instansi": 18,
+    "updated_at": "2026-12-02",
+    "total_instansi": 22,
     "notes": "Key 'instansi' cocok persis (exact match) dengan field 'instansi' pada endpoint https://api-rekrutmen.bkn.go.id/portal/api/spf."
   },
   "instansi": [
@@ -286,6 +286,74 @@
       "eliminatory_tests": [],
       "source_ref": "casn.bps.go.id (belum merilis rincian bobot SKB 2026 per 30 Nov 2026)",
       "notes": "Perlu verifikasi ulang setelah PDF pengumuman resmi CPNS BPS 2026 terbit."
+    },
+    {
+      "instansi": "Kementerian Kesehatan",
+      "formasi_count": 9922,
+      "kuota_total": 12612,
+      "skb_type": "CAT_PLUS_NON_CAT",
+      "cat_weight_pct": 50,
+      "non_cat_weight_pct": 50,
+      "non_cat_components": [
+        "Praktik Kerja / Uji Kompetensi Bidang (sesuai jabatan nakes/medis)",
+        "Wawancara (maks. 10%)"
+      ],
+      "eliminatory_tests": [],
+      "source_ref": "Pengumuman CPNS Kementerian Kesehatan 2026 (casn.kemkes.go.id)",
+      "notes": "Komposisi CAT BKN (min. 50-60%) dan SKB tambahan (praktik/wawancara/sertifikat kompetensi) sesuai rincian jabatan di lampiran resmi Kemenkes."
+    },
+    {
+      "instansi": "Kementerian Imigrasi dan Pemasyarakatan",
+      "formasi_count": 206,
+      "kuota_total": 10629,
+      "skb_type": "CAT_PLUS_NON_CAT",
+      "cat_weight_pct": 50,
+      "non_cat_weight_pct": 50,
+      "non_cat_components": [
+        "Pemeriksa Keimigrasian/Pengaman Pemasyarakatan Pemula (SLTA): Kesamaptaan (30%, gugur) + Kesehatan (10%, gugur) + Wawancara (10%)",
+        "SLTA Umum / D-III / D-IV / S-1 / S-2 / Dokter: CAT (70%) + Kesehatan (20%, gugur) + Wawancara (10%)",
+        "Pranata Komputer / Widyaiswara: Praktik Kerja (30%) + Kesehatan (15%, gugur) + Wawancara (5%)"
+      ],
+      "eliminatory_tests": [
+        "Tes Kesehatan (bersifat menggugurkan)",
+        "Tes Kesamaptaan (bersifat menggugurkan, khusus Pemula SLTA)"
+      ],
+      "source_ref": "Pengumuman CPNS Kementerian Imigrasi dan Pemasyarakatan 2026",
+      "notes": "Bobot CAT 50% untuk Pemula SLTA & Prakom/Widyaiswara, dan 70% untuk jenjang umum lainnya."
+    },
+    {
+      "instansi": "Kementerian Pendidikan Dasar dan Menengah",
+      "formasi_count": 1229,
+      "kuota_total": 3187,
+      "skb_type": "CAT_PLUS_NON_CAT",
+      "cat_weight_pct": 50,
+      "non_cat_weight_pct": 50,
+      "non_cat_components": [
+        "Wawancara (maks. 10%)",
+        "Praktik Kerja / Microteaching (khusus jabatan rumpun pendidik/tertentu)"
+      ],
+      "eliminatory_tests": [],
+      "source_ref": "Pengumuman CPNS Kemendikdasmen 2026 (casn.kemendikdasmen.go.id)",
+      "notes": "Rincian bobot CAT vs SKB tambahan (wawancara/microteaching) mengikuti lampiran jabatan di casn.kemendikdasmen.go.id."
+    },
+    {
+      "instansi": "Badan Intelijen Negara",
+      "formasi_count": 202,
+      "kuota_total": 300,
+      "skb_type": "CAT_PLUS_NON_CAT",
+      "cat_weight_pct": 50,
+      "non_cat_weight_pct": 50,
+      "non_cat_components": [
+        "Psikotes / Kesehatan Jiwa",
+        "Tes Kesamaptaan / Kesegaran Jasmani",
+        "Wawancara / Tes Mental Ideologi (TMI)"
+      ],
+      "eliminatory_tests": [
+        "Tes Kesehatan Fisik & Psikis (sistem gugur)",
+        "Psikotes / Tes Mental Ideologi (sesuai standar BIN)"
+      ],
+      "source_ref": "Pengumuman CPNS Badan Intelijen Negara 2026",
+      "notes": "Instansi intelijen dengan seleksi ketat mencakup kesehatan fisik/jiwa, psikotes, kesamaptaan, dan TMI."
     }
   ]
 }

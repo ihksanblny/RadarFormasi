@@ -149,6 +149,38 @@
       "median_lolos": null,
       "tertinggi_lolos": null,
       "catatan": "Belum tersedia rekapitulasi agregat terverifikasi nilai SKD CPNS BSSN 2024."
+    },
+    {
+      "instansi": "Kementerian Kesehatan",
+      "status": "VERIFIED_2024",
+      "terendah_lolos": 290,
+      "median_lolos": 372,
+      "tertinggi_lolos": 474,
+      "catatan": "Rekap batas lolos SKB CPNS Kemenkes 2024 (1.277 formasi tembus di bawah skor 400)."
+    },
+    {
+      "instansi": "Kementerian Imigrasi dan Pemasyarakatan",
+      "status": "EX_SPLIT_2024",
+      "terendah_lolos": 286,
+      "median_lolos": 365,
+      "tertinggi_lolos": 427,
+      "catatan": "Mengacu data Kemenkumham CPNS 2024 sebelum pemekaran kementerian (skor tertinggi regional mencapai 478)."
+    },
+    {
+      "instansi": "Kementerian Pendidikan Dasar dan Menengah",
+      "status": "NO_DATA_2024",
+      "terendah_lolos": null,
+      "median_lolos": null,
+      "tertinggi_lolos": null,
+      "catatan": "Hasil pemekaran Kemendikbudristek — belum tersedia rekapitulasi agregat terverifikasi nilai SKD khusus Kemendikdasmen 2024."
+    },
+    {
+      "instansi": "Badan Intelijen Negara",
+      "status": "NO_DATA_2024",
+      "terendah_lolos": null,
+      "median_lolos": null,
+      "tertinggi_lolos": null,
+      "catatan": "Belum tersedia rekapitulasi agregat terverifikasi nilai SKD CPNS BIN 2024 (sebagai acuan, median nasional SKD 2024 berada di 367)."
     }
   ]
 }

@@ -27,6 +27,7 @@ type SKBFile struct {
 // Upgrade path: recalibrate once BKN publishes live 2026 applicant counts.
 var instansiPopularity = map[string]float64{
 	"Kementerian Hukum":                        24,
+	"Kementerian Imigrasi dan Pemasyarakatan":  24,
 	"Kementerian Keuangan":                     24,
 	"Kementerian Agama":                        21,
 	"Mahkamah Agung RI":                        20,
@@ -35,8 +36,11 @@ var instansiPopularity = map[string]float64{
 	"Badan Pusat Statistik":                    18,
 	"Badan Pengawasan Keuangan dan Pembangunan": 18,
 	"Kementerian Luar Negeri":                  18,
+	"Kementerian Kesehatan":                    18,
+	"Kementerian Pendidikan Dasar dan Menengah": 17,
 	"Kementerian Hak Asasi Manusia":            17,
 	"Badan Gizi Nasional":                      17,
+	"Badan Intelijen Negara":                   16,
 	"Kementerian Pertanian":                    16,
 	"Kementerian Kelautan dan Perikanan":       15,
 	"Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional": 15,

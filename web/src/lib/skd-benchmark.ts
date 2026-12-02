@@ -193,6 +193,34 @@ const BENCHMARK_2024: Record<string, SKDBenchmark> = {
     tertinggi_lolos: null,
     catatan: "Belum tersedia rekapitulasi agregat terverifikasi nilai SKD CPNS BSSN 2024.",
   },
+  "Kementerian Kesehatan": {
+    status: "VERIFIED_2024",
+    terendah_lolos: 290,
+    median_lolos: 372,
+    tertinggi_lolos: 474,
+    catatan: "Rekap batas lolos SKB CPNS Kemenkes 2024 (1.277 formasi tembus di bawah skor 400).",
+  },
+  "Kementerian Imigrasi dan Pemasyarakatan": {
+    status: "EX_SPLIT_2024",
+    terendah_lolos: 286,
+    median_lolos: 365,
+    tertinggi_lolos: 427,
+    catatan: "Mengacu data Kemenkumham CPNS 2024 sebelum pemekaran kementerian (skor tertinggi regional 478).",
+  },
+  "Kementerian Pendidikan Dasar dan Menengah": {
+    status: "NO_DATA_2024",
+    terendah_lolos: null,
+    median_lolos: null,
+    tertinggi_lolos: null,
+    catatan: "Hasil pemekaran Kemendikbudristek — belum tersedia rekapitulasi agregat terverifikasi khusus Kemendikdasmen 2024.",
+  },
+  "Badan Intelijen Negara": {
+    status: "NO_DATA_2024",
+    terendah_lolos: null,
+    median_lolos: null,
+    tertinggi_lolos: null,
+    catatan: "Belum tersedia rekapitulasi agregat terverifikasi nilai SKD CPNS BIN 2024 (median nasional SKD 2024: 367).",
+  },
 };
 
 export function getSKDBenchmark(instansi: string): SKDBenchmark {
