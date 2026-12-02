@@ -2,9 +2,9 @@ name: Sync SSCASN CPNS 2026 Data
 
 on:
   schedule:
-    # 20:30 UTC = 03:30 WIB setiap hari (jam trafik BKN paling sepi).
-    # Ganti ke "30 20 */2 * *" jika ingin setiap 2 hari sekali.
-    - cron: "30 20 * * *"
+    # 20:17 UTC = 03:17 WIB setiap hari (hindari slot padat :00/:30 di GitHub Actions).
+    # Ganti ke "17 20 */2 * *" jika ingin setiap 2 hari sekali.
+    - cron: "17 20 * * *"
   workflow_dispatch: # Bisa dijalankan manual dari tab Actions GitHub
 
 permissions:

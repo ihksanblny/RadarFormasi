@@ -7,12 +7,28 @@ import (
 	"io"
 	"log"
 	"net/http"
+	"net/url"
 	"os"
 	"strings"
 	"time"
 )
 
-const apiURL = "https://api-rekrutmen.bkn.go.id/portal/api/spf"
+const (
+	apiBaseURL = "https://api-rekrutmen.bkn.go.id/portal/api"
+	eventsURL  = apiBaseURL + "/event"
+	spfBaseURL = apiBaseURL + "/spf"
+)
+
+type EventItem struct {
+	EventID   string `json:"event_id"`
+	NamaEvent string `json:"nama_event"`
+}
+
+type EventsPayload struct {
+	Error   bool        `json:"error"`
+	Message string      `json:"message"`
+	Data    []EventItem `json:"data"`
+}
 
 type RawPersyaratan struct {
 	Nama      string `json:"nama"`
@@ -56,37 +72,71 @@ type RawPayload struct {
 }
 
 func loadSPF(inputFile string) (RawPayload, error) {
-	var raw []byte
-	var err error
 	if inputFile != "" {
-		raw, err = os.ReadFile(inputFile)
-	} else {
-		log.Println("Fetching live data from BKN API...")
-		raw, err = fetchAPI()
-	}
-	if err != nil {
-		return RawPayload{}, err
+		raw, err := os.ReadFile(inputFile)
+		if err != nil {
+			return RawPayload{}, err
+		}
+		var payload RawPayload
+		if err := json.Unmarshal(raw, &payload); err != nil {
+			return RawPayload{}, fmt.Errorf("parse SPF JSON: %w", err)
+		}
+		return payload, nil
 	}
 
-	var payload RawPayload
-	if err := json.Unmarshal(raw, &payload); err != nil {
-		return RawPayload{}, fmt.Errorf("parse SPF JSON: %w", err)
+	log.Println("Fetching event list from BKN API...")
+	evBytes, err := fetchURL(eventsURL)
+	if err != nil {
+		return RawPayload{}, fmt.Errorf("fetch events: %w", err)
 	}
-	return payload, nil
+	var evPayload EventsPayload
+	if err := json.Unmarshal(evBytes, &evPayload); err != nil {
+		return RawPayload{}, fmt.Errorf("parse events JSON: %w", err)
+	}
+	if evPayload.Error || len(evPayload.Data) == 0 {
+		return RawPayload{}, fmt.Errorf("empty or error event list: %s", evPayload.Message)
+	}
+
+	// Pilih event CPNS Nasional (atau ambil semua jika tidak ada nama spesifik)
+	var targetEvents []EventItem
+	for _, ev := range evPayload.Data {
+		if strings.Contains(strings.ToLower(ev.NamaEvent), "casn nasional") {
+			targetEvents = append(targetEvents, ev)
+		}
+	}
+	if len(targetEvents) == 0 {
+		targetEvents = evPayload.Data
+	}
+
+	merged := RawPayload{Status: 200, Message: "success"}
+	for _, ev := range targetEvents {
+		targetURL := fmt.Sprintf("%s/%s", spfBaseURL, url.PathEscape(ev.EventID))
+		log.Printf("Fetching formasi for %q (%s)...", ev.NamaEvent, ev.EventID)
+		raw, err := fetchURL(targetURL)
+		if err != nil {
+			return RawPayload{}, fmt.Errorf("fetch event %s: %w", ev.EventID, err)
+		}
+		var part RawPayload
+		if err := json.Unmarshal(raw, &part); err != nil {
+			return RawPayload{}, fmt.Errorf("parse event %s JSON: %w", ev.EventID, err)
+		}
+		merged.Data = append(merged.Data, part.Data...)
+	}
+	return merged, nil
 }
 
-func fetchAPI() ([]byte, error) {
+func fetchURL(targetURL string) ([]byte, error) {
 	client := &http.Client{Timeout: 60 * time.Second}
 	delays := []time.Duration{5 * time.Second, 15 * time.Second, 45 * time.Second}
 
 	var lastErr error
 	for attempt, delay := range delays {
-		body, err := doFetchOnce(client)
+		body, err := doFetchOnce(client, targetURL)
 		if err == nil {
 			return body, nil
 		}
 		lastErr = err
-		log.Printf("Fetch attempt %d/%d failed: %v", attempt+1, len(delays), err)
+		log.Printf("Fetch attempt %d/%d failed (%s): %v", attempt+1, len(delays), targetURL, err)
 		if attempt < len(delays)-1 {
 			time.Sleep(delay)
 		}
@@ -94,8 +144,8 @@ func fetchAPI() ([]byte, error) {
 	return nil, fmt.Errorf("all fetch attempts failed: %w", lastErr)
 }
 
-func doFetchOnce(client *http.Client) ([]byte, error) {
-	req, err := http.NewRequest(http.MethodGet, apiURL, nil)
+func doFetchOnce(client *http.Client, targetURL string) ([]byte, error) {
+	req, err := http.NewRequest(http.MethodGet, targetURL, nil)
 	if err != nil {
 		return nil, err
 	}
