@@ -1,0 +1,238 @@
+export interface RegulasiDoc {
+  id: string;
+  nomor: string;
+  judul: string;
+  tanggal: string;
+  ringkasan: string;
+  portalLabel: string;
+  url: string;
+  badge: string;
+}
+
+export interface JadwalTahap {
+  tahap: string;
+  tanggalLabel: string;
+  start: string; // YYYY-MM-DD
+  end: string;   // YYYY-MM-DD
+  highlight?: boolean;
+}
+
+export interface PortalInstansi {
+  instansi: string;
+  portalUrl: string;
+  portalLabel: string;
+  nomorPengumuman?: string;
+  instagram?: string;
+  catatan?: string;
+}
+
+export const REGULASI_2026: RegulasiDoc[] = [
+  {
+    id: "permenpan-18-2026",
+    nomor: "PermenPAN-RB No. 18 Tahun 2026",
+    judul: "Pengadaan Pegawai Aparatur Sipil Negara",
+    tanggal: "Diundangkan 20 Nov 2026 (BN 2026 No. 810)",
+    ringkasan:
+      "Aturan induk seleksi CPNS 2026 pengganti PermenPAN-RB No. 6/2024: bobot integrasi SKD 40% + SKB 60%, batas lanjut SKB 3× kebutuhan, tie-breaker TKP → TIU → TWK, dan batas SKB Non-CAT maksimal 50% (wawancara maks. 10%).",
+    portalLabel: "Unduh PDF di JDIH MenPAN-RB",
+    url: "https://jdih.menpan.go.id/",
+    badge: "ATURAN INDUK",
+  },
+  {
+    id: "kepmenpan-674-2026",
+    nomor: "KepmenPAN-RB No. 674 Tahun 2026",
+    judul: "Mekanisme Seleksi & Nilai Ambang Batas SKD CPNS 2026",
+    tanggal: "Ditetapkan 19 Nov 2026",
+    ringkasan:
+      "Menetapkan komposisi 110 soal SKD (100 menit; 130 menit disabilitas sensorik netra), bobot nilai maks. 550, serta Passing Grade jalur Umum (TWK 65, TIU 80, TKP 166), Cumlaude/Diaspora (311 / TIU 85), dan Disabilitas/Papua (286 / TIU 60).",
+    portalLabel: "Unduh PDF di JDIH MenPAN-RB",
+    url: "https://jdih.menpan.go.id/",
+    badge: "PASSING GRADE",
+  },
+  {
+    id: "surat-bkn-7758-2026",
+    nomor: "Surat Kepala BKN No. 7758/B-KS.04.01/SD/K/2026",
+    judul: "Jadwal Seleksi Pengadaan CPNS Tahun Anggaran 2026",
+    tanggal: "Tertanggal 24 Nov 2026",
+    ringkasan:
+      "Jadwal resmi nasional 26 tahapan CPNS 2026 mulai dari Pengumuman (25 Nov 2026), Pendaftaran (27 Nov – 21 Des 2026), SKD (Feb 2027), SKB (Mar–Apr 2027), hingga Usul Penetapan NIP (Juni 2027).",
+    portalLabel: "Portal Resmi SSCASN BKN",
+    url: "https://sscasn.bkn.go.id/",
+    badge: "JADWAL RESMI",
+  },
+];
+
+export const JADWAL_CPNS_2026: JadwalTahap[] = [
+  { tahap: "Pengumuman Seleksi", tanggalLabel: "25 Nov – 9 Des 2026", start: "2026-11-25", end: "2026-12-09" },
+  { tahap: "Pendaftaran Seleksi (SSCASN)", tanggalLabel: "27 Nov – 21 Des 2026", start: "2026-11-27", end: "2026-12-21", highlight: true },
+  { tahap: "Seleksi Administrasi", tanggalLabel: "27 Nov 2026 – 4 Jan 2027", start: "2026-11-27", end: "2027-01-04" },
+  { tahap: "Pengumuman Hasil Administrasi", tanggalLabel: "5 – 8 Jan 2027", start: "2027-01-05", end: "2027-01-08" },
+  { tahap: "Masa & Jawab Sanggah Administrasi", tanggalLabel: "9 – 13 Jan 2027", start: "2027-01-09", end: "2027-01-13" },
+  { tahap: "Pengumuman Pasca Sanggah", tanggalLabel: "14 – 16 Jan 2027", start: "2027-01-14", end: "2027-01-16" },
+  { tahap: "Pengumuman Daftar Peserta & Jadwal SKD", tanggalLabel: "27 Jan – 1 Feb 2027", start: "2027-01-27", end: "2027-02-01" },
+  { tahap: "Pelaksanaan SKD (CAT BKN)", tanggalLabel: "2 – 21 Feb 2027", start: "2027-02-02", end: "2027-02-21", highlight: true },
+  { tahap: "Pengumuman Hasil SKD", tanggalLabel: "1 – 7 Mar 2027", start: "2027-03-01", end: "2027-03-07" },
+  { tahap: "Pemilihan Titik Lokasi SKB CAT", tanggalLabel: "18 – 20 Mar 2027", start: "2027-03-18", end: "2027-03-20" },
+  { tahap: "Pelaksanaan SKB CAT BKN", tanggalLabel: "30 Mar – 6 Apr 2027", start: "2027-03-30", end: "2027-04-06", highlight: true },
+  { tahap: "Pelaksanaan SKB Tambahan (Non-CAT)", tanggalLabel: "3 – 12 Apr 2027", start: "2027-04-03", end: "2027-04-12" },
+  { tahap: "Integrasi Nilai SKD & SKB", tanggalLabel: "13 – 17 Apr 2027", start: "2027-04-13", end: "2027-04-17" },
+  { tahap: "Pengumuman Hasil Akhir CPNS", tanggalLabel: "15 – 20 Apr 2027", start: "2027-04-15", end: "2027-04-20", highlight: true },
+  { tahap: "Pengisian DRH NIP CPNS", tanggalLabel: "1 – 31 Mei 2027", start: "2027-05-01", end: "2027-05-31" },
+  { tahap: "Usul Penetapan NIP CPNS", tanggalLabel: "1 – 30 Jun 2027", start: "2027-06-01", end: "2027-06-30" },
+];
+
+export const KANAL_NASIONAL = [
+  {
+    nama: "Portal Utama SSCASN BKN",
+    desc: "Pembuatan akun, unggah dokumen, pemilihan formasi, dan cetak kartu ujian.",
+    url: "https://sscasn.bkn.go.id/",
+    instagram: "bkngoidofficial",
+  },
+  {
+    nama: "Helpdesk SSCASN BKN",
+    desc: "Layanan pengaduan kendala NIK/KK, ijazah, data kependudukan, dan akun.",
+    url: "https://helpdesk-sscasn.bkn.go.id/",
+    instagram: "bkngoidofficial",
+  },
+  {
+    nama: "JDIH Kementerian PAN-RB",
+    desc: "Repositori resmi dokumen PDF PermenPAN-RB & KepmenPAN-RB CPNS 2026.",
+    url: "https://jdih.menpan.go.id/",
+    instagram: "kemenpanrb",
+  },
+];
+
+export const PORTAL_INSTANSI_2026: PortalInstansi[] = [
+  {
+    instansi: "Kementerian Kehutanan",
+    portalUrl: "https://casn.kehutanan.go.id/",
+    portalLabel: "casn.kehutanan.go.id",
+    catatan: "Juga tersedia melalui portal SSCASN BKN.",
+  },
+  {
+    instansi: "Kementerian Kesehatan",
+    portalUrl: "https://casn.kemkes.go.id/",
+    portalLabel: "casn.kemkes.go.id",
+    instagram: "kemenkes_ri",
+  },
+  {
+    instansi: "Kementerian Imigrasi dan Pemasyarakatan",
+    portalUrl: "https://casn.kemenimipas.go.id/",
+    portalLabel: "casn.kemenimipas.go.id",
+    instagram: "kemenimipas",
+  },
+  {
+    instansi: "Kementerian Pendidikan Tinggi, Sains, dan Teknologi",
+    portalUrl: "https://osdm.kemdiktisaintek.go.id/pengadaan",
+    portalLabel: "osdm.kemdiktisaintek.go.id",
+  },
+  {
+    instansi: "Badan Pusat Statistik",
+    portalUrl: "https://casn.bps.go.id/",
+    portalLabel: "casn.bps.go.id",
+  },
+  {
+    instansi: "Kementerian Agama",
+    portalUrl: "https://kemenag.go.id/",
+    portalLabel: "kemenag.go.id",
+    instagram: "kemenag_ri",
+    catatan: "Kanal SDM: @sdmkemenag",
+  },
+  {
+    instansi: "Mahkamah Agung RI",
+    portalUrl: "https://rekrutmen.mahkamahagung.go.id/",
+    portalLabel: "rekrutmen.mahkamahagung.go.id",
+    nomorPengumuman: "34/SEK/PENG.KP1.1.2/XI/2026",
+    instagram: "humasmahkamahagung",
+  },
+  {
+    instansi: "Kementerian Pendidikan Dasar dan Menengah",
+    portalUrl: "https://casn.kemendikdasmen.go.id/",
+    portalLabel: "casn.kemendikdasmen.go.id",
+  },
+  {
+    instansi: "Kementerian Pertanian",
+    portalUrl: "https://casn.pertanian.go.id/",
+    portalLabel: "casn.pertanian.go.id",
+    nomorPengumuman: "B-3728/KP.110/A2/11/2026",
+  },
+  {
+    instansi: "Kementerian Kelautan dan Perikanan",
+    portalUrl: "https://sdmao.kkp.go.id/",
+    portalLabel: "sdmao.kkp.go.id",
+    nomorPengumuman: "B.1389/SJ/KP.310/XI/2026",
+  },
+  {
+    instansi: "Badan Pengawasan Keuangan dan Pembangunan",
+    portalUrl: "https://www.bpkp.go.id/",
+    portalLabel: "bpkp.go.id",
+    instagram: "bpkp_id",
+  },
+  {
+    instansi: "Kementerian Keuangan",
+    portalUrl: "https://rekrutmen.kemenkeu.go.id/",
+    portalLabel: "rekrutmen.kemenkeu.go.id",
+    instagram: "kemenkeuri",
+  },
+  {
+    instansi: "Kejaksaan Republik Indonesia",
+    portalUrl: "https://biropeg.kejaksaan.go.id/",
+    portalLabel: "biropeg.kejaksaan.go.id",
+    instagram: "kejaksaan.ri",
+  },
+  {
+    instansi: "Badan Gizi Nasional",
+    portalUrl: "https://www.bgn.go.id/",
+    portalLabel: "bgn.go.id",
+    nomorPengumuman: "001/PANSELNAS.BGN/XI/2026",
+  },
+  {
+    instansi: "Kementerian Hukum",
+    portalUrl: "https://casn.kemenkum.go.id/",
+    portalLabel: "casn.kemenkum.go.id",
+    instagram: "kemenkumhamri",
+  },
+  {
+    instansi: "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+    portalUrl: "https://www.kemendukbangga.go.id/",
+    portalLabel: "kemendukbangga.go.id",
+  },
+  {
+    instansi: "Kementerian Hak Asasi Manusia",
+    portalUrl: "https://kemenham.go.id/",
+    portalLabel: "kemenham.go.id",
+    nomorPengumuman: "SEK-1143.KP.02.01 TAHUN 2026",
+  },
+  {
+    instansi: "Kementerian Koperasi",
+    portalUrl: "https://pengumuman-cpns2026.kop.go.id/",
+    portalLabel: "pengumuman-cpns2026.kop.go.id",
+    nomorPengumuman: "12/Pum/SM.KOP/2026",
+  },
+  {
+    instansi: "Badan Pemeriksa Keuangan",
+    portalUrl: "https://rekrutmen-asn.bpk.go.id/",
+    portalLabel: "rekrutmen-asn.bpk.go.id",
+    instagram: "bpkri",
+  },
+  {
+    instansi: "Kepolisian Negara",
+    portalUrl: "https://sscasn.bkn.go.id/daftar-formasi/",
+    portalLabel: "SSCASN BKN (Formasi PNS Polri)",
+  },
+  {
+    instansi: "Badan Intelijen Negara",
+    portalUrl: "https://sscasn.bkn.go.id/daftar-formasi/",
+    portalLabel: "SSCASN BKN (Formasi BIN)",
+  },
+  {
+    instansi: "Kementerian Luar Negeri",
+    portalUrl: "https://e-casn.kemlu.go.id/",
+    portalLabel: "e-casn.kemlu.go.id",
+  },
+  {
+    instansi: "Badan Siber dan Sandi Negara",
+    portalUrl: "https://www.bssn.go.id/",
+    portalLabel: "bssn.go.id",
+  },
+];

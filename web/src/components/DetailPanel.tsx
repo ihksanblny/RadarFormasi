@@ -22,7 +22,11 @@ import {
   skbTone,
   tierTone,
 } from "@/lib/format";
-import { getPassingGrade, getSKDBenchmark } from "@/lib/skd-benchmark";
+import {
+  getPassingGrade,
+  getSKDBenchmark,
+  SKD_2026_META,
+} from "@/lib/skd-benchmark";
 import type { FormasiItem, PersyaratanRef } from "@/types/formasi";
 
 interface DetailPanelProps {
@@ -196,36 +200,51 @@ export function DetailPanel({
 
                 {/* Passing Grade Resmi & Riwayat SKD 2024 */}
                 <div className="space-y-3 border-t-2 border-dashed border-neutral-300 pt-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-extrabold uppercase tracking-wide text-[#111111]">
-                      Passing Grade SKD (Resmi)
-                    </span>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <span className="text-xs font-extrabold uppercase tracking-wide text-[#111111]">
+                        Ambang Batas SKD 2026
+                      </span>
+                      <p className="font-mono text-[10px] font-bold text-neutral-500">
+                        {passingGrade.regulasi} · {SKD_2026_META.totalSoal} soal ·{" "}
+                        {passingGrade.durasiMenit} mnt
+                      </p>
+                    </div>
                     <Badge tone="yellow">{passingGrade.label}</Badge>
                   </div>
 
                   <div className="grid grid-cols-4 divide-x-2 divide-[#111111] overflow-hidden rounded-xl border-2 border-[#111111] bg-[#fffdf5] text-center shadow-[3px_3px_0px_0px_#111111]">
                     <div className="px-2 py-2">
                       <p className="text-[10px] font-bold uppercase text-neutral-500">
-                        TWK
+                        TWK ({SKD_2026_META.twkSoal})
                       </p>
                       <p className="mt-0.5 font-mono text-sm font-extrabold text-[#111111]">
                         {passingGrade.twk ?? "—"}
                       </p>
+                      <p className="font-mono text-[9px] font-semibold text-neutral-500">
+                        maks {SKD_2026_META.twkMaks}
+                      </p>
                     </div>
                     <div className="px-2 py-2">
                       <p className="text-[10px] font-bold uppercase text-neutral-500">
-                        TIU
+                        TIU ({SKD_2026_META.tiuSoal})
                       </p>
                       <p className="mt-0.5 font-mono text-sm font-extrabold text-[#111111]">
-                        {passingGrade.tiu}
+                        {passingGrade.tiu ?? "—"}
+                      </p>
+                      <p className="font-mono text-[9px] font-semibold text-neutral-500">
+                        maks {SKD_2026_META.tiuMaks}
                       </p>
                     </div>
                     <div className="px-2 py-2">
                       <p className="text-[10px] font-bold uppercase text-neutral-500">
-                        TKP
+                        TKP ({SKD_2026_META.tkpSoal})
                       </p>
                       <p className="mt-0.5 font-mono text-sm font-extrabold text-[#111111]">
                         {passingGrade.tkp ?? "—"}
+                      </p>
+                      <p className="font-mono text-[9px] font-semibold text-neutral-500">
+                        maks {SKD_2026_META.tkpMaks}
                       </p>
                     </div>
                     <div className="bg-[#ffe500]/60 px-2 py-2">
@@ -233,7 +252,10 @@ export function DetailPanel({
                         Min Total
                       </p>
                       <p className="mt-0.5 font-mono text-sm font-extrabold text-[#111111]">
-                        {passingGrade.kumulatif}
+                        {passingGrade.kumulatif ?? "—"}
+                      </p>
+                      <p className="font-mono text-[9px] font-semibold text-neutral-700">
+                        maks {SKD_2026_META.totalMaks}
                       </p>
                     </div>
                   </div>

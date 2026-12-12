@@ -1,11 +1,27 @@
 export interface PassingGradeRule {
   label: string;
   twk: number | null;
-  tiu: number;
+  tiu: number | null;
   tkp: number | null;
-  kumulatif: number;
+  kumulatif: number | null;
+  durasiMenit: number;
+  regulasi: string;
   note: string;
 }
+
+export const SKD_2026_META = {
+  regulasi: "KepmenPAN-RB No. 674/2026 & PermenPAN-RB No. 18/2026",
+  totalSoal: 110,
+  twkSoal: 30,
+  twkMaks: 150,
+  tiuSoal: 35,
+  tiuMaks: 175,
+  tkpSoal: 45,
+  tkpMaks: 225,
+  totalMaks: 550,
+  bobotSKD: 40,
+  bobotSKB: 60,
+} as const;
 
 export interface SKDBenchmark {
   status: "VERIFIED_2024" | "EX_SPLIT_2024" | "NO_DATA_2024";
@@ -16,20 +32,27 @@ export interface SKDBenchmark {
 }
 
 /**
- * Nilai Ambang Batas (Passing Grade) SKD Resmi mengacu KepmenPAN-RB No. 321 Tahun 2024.
- * Skor maksimal nasional SKD = 550 (TWK 150, TIU 175, TKP 225).
+ * Nilai Ambang Batas (Passing Grade) SKD Resmi CPNS 2026
+ * mengacu KepmenPAN-RB No. 674 Tahun 2026 & PermenPAN-RB No. 18 Tahun 2026.
+ * Total 110 soal (TWK 30/maks 150, TIU 35/maks 175, TKP 45/maks 225 -> maks 550).
  */
 export function getPassingGrade(jenisFormasi: string): PassingGradeRule {
   const jf = (jenisFormasi || "UMUM").toUpperCase();
 
-  if (jf.includes("LULUSAN TERBAIK") || jf.includes("CUMLAUDE")) {
+  if (
+    jf.includes("LULUSAN TERBAIK") ||
+    jf.includes("CUMLAUDE") ||
+    jf.includes("DIASPORA")
+  ) {
     return {
-      label: "Lulusan Terbaik (Cumlaude)",
+      label: jf.includes("DIASPORA") ? "Diaspora" : "Lulusan Terbaik (Cumlaude)",
       twk: null,
       tiu: 85,
       tkp: null,
       kumulatif: 311,
-      note: "Tanpa ambang batas individual TWK & TKP; wajib kumulatif ≥ 311 dan TIU ≥ 85.",
+      durasiMenit: 100,
+      regulasi: "KepmenPAN-RB 674/2026",
+      note: "Wajib kumulatif ≥ 311 dan TIU ≥ 85 (110 soal, 100 menit). Lanjut SKB maks. 3× kuota; bobot akhir SKD 40% + SKB 60%.",
     };
   }
 
@@ -40,7 +63,9 @@ export function getPassingGrade(jenisFormasi: string): PassingGradeRule {
       tiu: 60,
       tkp: null,
       kumulatif: 286,
-      note: "Wajib nilai kumulatif ≥ 286 dan TIU ≥ 60.",
+      durasiMenit: 100,
+      regulasi: "KepmenPAN-RB 674/2026",
+      note: "Wajib kumulatif ≥ 286 dan TIU ≥ 60 (100 menit; 130 menit khusus disabilitas sensorik netra). Bobot akhir SKD 40% + SKB 60%.",
     };
   }
 
@@ -51,7 +76,22 @@ export function getPassingGrade(jenisFormasi: string): PassingGradeRule {
       tiu: 60,
       tkp: null,
       kumulatif: 286,
-      note: "Wajib nilai kumulatif ≥ 286 dan TIU ≥ 60.",
+      durasiMenit: 100,
+      regulasi: "KepmenPAN-RB 674/2026",
+      note: "Wajib kumulatif ≥ 286 dan TIU ≥ 60 (110 soal, 100 menit). Lanjut SKB maks. 3× kuota; bobot akhir SKD 40% + SKB 60%.",
+    };
+  }
+
+  if (jf.includes("OLAHRAGAWAN")) {
+    return {
+      label: "Olahragawan Berprestasi",
+      twk: null,
+      tiu: null,
+      tkp: null,
+      kumulatif: null,
+      durasiMenit: 100,
+      regulasi: "KepmenPAN-RB 674/2026",
+      note: "Ambang batas mengikuti nilai terendah pelamar kebutuhan khusus olahragawan berprestasi (KepmenPAN-RB 674/2026).",
     };
   }
 
@@ -61,7 +101,9 @@ export function getPassingGrade(jenisFormasi: string): PassingGradeRule {
     tiu: 80,
     tkp: 166,
     kumulatif: 311,
-    note: "Wajib memenuhi ketiga subtes (TWK ≥ 65, TIU ≥ 80, TKP ≥ 166) dan masuk 3× kuota.",
+    durasiMenit: 100,
+    regulasi: "KepmenPAN-RB 674/2026",
+    note: "Wajib lulus ketiga subtes (TWK ≥ 65, TIU ≥ 80, TKP ≥ 166) & peringkat 3× kuota. Jika skor sama: prioritas TKP → TIU → TWK. Bobot akhir SKD 40% + SKB 60%.",
   };
 }
 
