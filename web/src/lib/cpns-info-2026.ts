@@ -21,6 +21,7 @@ export interface PortalInstansi {
   instansi: string;
   portalUrl: string;
   portalLabel: string;
+  pdfUrl?: string;
   nomorPengumuman?: string;
   instagram?: string;
   catatan?: string;
@@ -34,8 +35,8 @@ export const REGULASI_2026: RegulasiDoc[] = [
     tanggal: "Diundangkan 20 Nov 2026 (BN 2026 No. 810)",
     ringkasan:
       "Aturan induk seleksi CPNS 2026 pengganti PermenPAN-RB No. 6/2024: bobot integrasi SKD 40% + SKB 60%, batas lanjut SKB 3× kebutuhan, tie-breaker TKP → TIU → TWK, dan batas SKB Non-CAT maksimal 50% (wawancara maks. 10%).",
-    portalLabel: "Unduh PDF di JDIH MenPAN-RB",
-    url: "https://jdih.menpan.go.id/",
+    portalLabel: "Unduh PDF Langsung (JDIH)",
+    url: "https://data-jdih.menpan.go.id/dokumen/2026permenpanrb018.pdf",
     badge: "ATURAN INDUK",
   },
   {
@@ -45,8 +46,8 @@ export const REGULASI_2026: RegulasiDoc[] = [
     tanggal: "Ditetapkan 19 Nov 2026",
     ringkasan:
       "Menetapkan komposisi 110 soal SKD (100 menit; 130 menit disabilitas sensorik netra), bobot nilai maks. 550, serta Passing Grade jalur Umum (TWK 65, TIU 80, TKP 166), Cumlaude/Diaspora (311 / TIU 85), dan Disabilitas/Papua (286 / TIU 60).",
-    portalLabel: "Unduh PDF di JDIH MenPAN-RB",
-    url: "https://jdih.menpan.go.id/",
+    portalLabel: "Unduh PDF Langsung (JDIH)",
+    url: "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf",
     badge: "PASSING GRADE",
   },
   {
@@ -125,6 +126,8 @@ export const PORTAL_INSTANSI_2026: PortalInstansi[] = [
     instansi: "Kementerian Pendidikan Tinggi, Sains, dan Teknologi",
     portalUrl: "https://osdm.kemdiktisaintek.go.id/pengadaan",
     portalLabel: "osdm.kemdiktisaintek.go.id",
+    pdfUrl:
+      "https://osdm.kemdiktisaintek.go.id/pengadaan/uploads/jalur/PENGUMUMAN-SELEKSI-PENERIMAAN-CPNS-KEMDIKTISAINTEK-TA-2026-u-f63a099f0098.pdf",
   },
   {
     instansi: "Badan Pusat Statistik",
@@ -154,11 +157,14 @@ export const PORTAL_INSTANSI_2026: PortalInstansi[] = [
     instansi: "Kementerian Pertanian",
     portalUrl: "https://casn.pertanian.go.id/",
     portalLabel: "casn.pertanian.go.id",
+    pdfUrl:
+      "https://casn.pertanian.go.id/berkas/01a229d1-adaa-7c41-9d0c-3d29e7ffad16/pengumuman-cpns-kementan-tahun-2026.pdf",
     nomorPengumuman: "B-3728/KP.110/A2/11/2026",
   },
   {
     instansi: "Kementerian Kelautan dan Perikanan",
-    portalUrl: "https://sdmao.kkp.go.id/",
+    portalUrl:
+      "https://sdmao.kkp.go.id/article/Pengumuman/pengadaan-pegawai-negeri-sipil-di-lingkungan-kementerian-kelautan-dan-perikanan-tahun-anggaran-2026/detail/",
     portalLabel: "sdmao.kkp.go.id",
     nomorPengumuman: "B.1389/SJ/KP.310/XI/2026",
   },
@@ -170,7 +176,8 @@ export const PORTAL_INSTANSI_2026: PortalInstansi[] = [
   },
   {
     instansi: "Kementerian Keuangan",
-    portalUrl: "https://rekrutmen.kemenkeu.go.id/",
+    portalUrl:
+      "https://rekrutmen.kemenkeu.go.id/pengumuman/fc64ddd7-7a0d-40a1-9f47-07e5f11396ef",
     portalLabel: "rekrutmen.kemenkeu.go.id",
     instagram: "kemenkeuri",
   },
@@ -178,6 +185,9 @@ export const PORTAL_INSTANSI_2026: PortalInstansi[] = [
     instansi: "Kejaksaan Republik Indonesia",
     portalUrl: "https://biropeg.kejaksaan.go.id/",
     portalLabel: "biropeg.kejaksaan.go.id",
+    pdfUrl:
+      "https://rekrutmen.kejaksaan.go.id/media/pengumuman/2026/PENG-1_2026_Pengadaan_CPNS_2026_signed.pdf",
+    nomorPengumuman: "PENG-1/C/Cp.2/11/2026",
     instagram: "kejaksaan.ri",
   },
   {
@@ -188,8 +198,10 @@ export const PORTAL_INSTANSI_2026: PortalInstansi[] = [
   },
   {
     instansi: "Kementerian Hukum",
-    portalUrl: "https://casn.kemenkum.go.id/",
+    portalUrl:
+      "https://casn.kemenkum.go.id/pengumuman/pengumuman-seleksi-pengadaan-cpns-kementerian-hukum-t-a-2026",
     portalLabel: "casn.kemenkum.go.id",
+    nomorPengumuman: "SEK.2-KP.02.01-326",
     instagram: "kemenkumhamri",
   },
   {

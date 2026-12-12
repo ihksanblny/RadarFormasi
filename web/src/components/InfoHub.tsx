@@ -3,6 +3,10 @@
 import { useMemo, useState } from "react";
 import {
   Calendar,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  Download,
   ExternalLink,
   FileText,
   Instagram,
@@ -21,6 +25,11 @@ import {
 } from "@/lib/cpns-info-2026";
 import { shortInstansi } from "@/lib/format";
 import { SKD_2026_META } from "@/lib/skd-benchmark";
+import type { PersyaratanRef } from "@/types/formasi";
+
+interface InfoHubProps {
+  persyaratanByInstansi: Record<string, PersyaratanRef[]>;
+}
 
 function getStageStatus(start: string, end: string, todayISO: string) {
   if (todayISO > end) return "done" as const;
@@ -28,8 +37,9 @@ function getStageStatus(start: string, end: string, todayISO: string) {
   return "upcoming" as const;
 }
 
-export function InfoHub() {
+export function InfoHub({ persyaratanByInstansi }: InfoHubProps) {
   const [search, setSearch] = useState("");
+  const [expandedInstansi, setExpandedInstansi] = useState<string | null>(null);
   const todayISO = new Date().toISOString().slice(0, 10);
 
   const filteredPortals = useMemo(() => {
@@ -304,59 +314,123 @@ export function InfoHub() {
         </div>
 
         {/* Grid 23 Instansi */}
-        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredPortals.map((item) => (
-            <div
-              key={item.instansi}
-              className="flex flex-col justify-between rounded-2xl border-2 border-[#111111] bg-white p-4 shadow-[4px_4px_0px_0px_#111111]"
-            >
-              <div>
-                <div className="flex items-start gap-3">
-                  <InstansiLogo instansi={item.instansi} size="md" />
-                  <div className="min-w-0 flex-1">
-                    <h3 className="font-display text-sm font-bold leading-snug text-[#111111]">
-                      {shortInstansi(item.instansi)}
-                    </h3>
-                    {item.nomorPengumuman && (
-                      <p className="mt-1 inline-block rounded border border-[#111111] bg-[#fff3a1] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#111111]">
-                        No. {item.nomorPengumuman}
-                      </p>
-                    )}
-                    {item.catatan && (
-                      <p className="mt-1 text-[11px] font-medium text-neutral-600">
-                        {item.catatan}
-                      </p>
-                    )}
+        <div className="grid grid-cols-1 items-start gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+          {filteredPortals.map((item) => {
+            const syaratList = persyaratanByInstansi[item.instansi] ?? [];
+            const isOpen = expandedInstansi === item.instansi;
+
+            return (
+              <div
+                key={item.instansi}
+                className="flex flex-col justify-between rounded-2xl border-2 border-[#111111] bg-white p-4 shadow-[4px_4px_0px_0px_#111111]"
+              >
+                <div>
+                  <div className="flex items-start gap-3">
+                    <InstansiLogo instansi={item.instansi} size="md" />
+                    <div className="min-w-0 flex-1">
+                      <h3 className="font-display text-sm font-bold leading-snug text-[#111111]">
+                        {shortInstansi(item.instansi)}
+                      </h3>
+                      {item.nomorPengumuman && (
+                        <p className="mt-1 inline-block rounded border border-[#111111] bg-[#fff3a1] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#111111]">
+                          No. {item.nomorPengumuman}
+                        </p>
+                      )}
+                      {item.catatan && (
+                        <p className="mt-1 text-[11px] font-medium text-neutral-600">
+                          {item.catatan}
+                        </p>
+                      )}
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <div className="mt-3.5 flex flex-wrap items-center gap-2 border-t-2 border-dashed border-neutral-300 pt-3">
-                <a
-                  href={item.portalUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg border-[1.5px] border-[#111111] bg-[#ffe500] px-2.5 py-1.5 text-[11px] font-extrabold text-[#111111] shadow-[2px_2px_0px_0px_#111111] transition hover:-translate-x-0.5 hover:-translate-y-0.5"
-                >
-                  <FileText className="h-3 w-3 stroke-[2.5]" />
-                  <span className="max-w-[160px] truncate">{item.portalLabel}</span>
-                  <ExternalLink className="h-3 w-3 stroke-[2.5]" />
-                </a>
+                <div className="mt-3.5 space-y-2.5 border-t-2 border-dashed border-neutral-300 pt-3">
+                  <div className="flex flex-wrap items-center gap-2">
+                    {item.pdfUrl && (
+                      <a
+                        href={item.pdfUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-lg border-[1.5px] border-[#111111] bg-[#86efac] px-2.5 py-1.5 text-[11px] font-extrabold text-[#111111] shadow-[2px_2px_0px_0px_#111111] transition hover:-translate-x-0.5 hover:-translate-y-0.5"
+                      >
+                        <Download className="h-3 w-3 stroke-[2.5]" />
+                        <span>Unduh PDF</span>
+                      </a>
+                    )}
 
-                {item.instagram && (
-                  <a
-                    href={`https://www.instagram.com/${item.instagram}/`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 rounded-lg border-[1.5px] border-[#111111] bg-white px-2.5 py-1.5 text-[11px] font-extrabold text-[#111111] shadow-[2px_2px_0px_0px_#111111] hover:bg-[#ff8fa3]"
-                  >
-                    <Instagram className="h-3 w-3 stroke-[2.5]" />
-                    <span>@{item.instagram}</span>
-                  </a>
-                )}
+                    <a
+                      href={item.portalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-lg border-[1.5px] border-[#111111] bg-[#ffe500] px-2.5 py-1.5 text-[11px] font-extrabold text-[#111111] shadow-[2px_2px_0px_0px_#111111] transition hover:-translate-x-0.5 hover:-translate-y-0.5"
+                    >
+                      <FileText className="h-3 w-3 stroke-[2.5]" />
+                      <span className="max-w-[140px] truncate">
+                        {item.portalLabel}
+                      </span>
+                      <ExternalLink className="h-3 w-3 stroke-[2.5]" />
+                    </a>
+
+                    {item.instagram && (
+                      <a
+                        href={`https://www.instagram.com/${item.instagram}/`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-lg border-[1.5px] border-[#111111] bg-white px-2.5 py-1.5 text-[11px] font-extrabold text-[#111111] shadow-[2px_2px_0px_0px_#111111] hover:bg-[#ff8fa3]"
+                      >
+                        <Instagram className="h-3 w-3 stroke-[2.5]" />
+                        <span>@{item.instagram}</span>
+                      </a>
+                    )}
+                  </div>
+
+                  {/* Toggle Daftar Persyaratan Resmi dari BKN */}
+                  {syaratList.length > 0 && (
+                    <div>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setExpandedInstansi(isOpen ? null : item.instansi)
+                        }
+                        className="flex w-full cursor-pointer items-center justify-between rounded-lg border-[1.5px] border-[#111111] bg-[#fffdf5] px-3 py-1.5 text-[11px] font-extrabold text-[#111111] transition hover:bg-[#c4b5fd]/40"
+                      >
+                        <span>
+                          Persyaratan Administrasi ({syaratList.length} dokumen)
+                        </span>
+                        {isOpen ? (
+                          <ChevronUp className="h-3.5 w-3.5 stroke-[2.5]" />
+                        ) : (
+                          <ChevronDown className="h-3.5 w-3.5 stroke-[2.5]" />
+                        )}
+                      </button>
+
+                      {isOpen && (
+                        <ul className="mt-2 max-h-64 space-y-2 overflow-y-auto rounded-lg border-[1.5px] border-[#111111] bg-[#fffdf5] p-3">
+                          {syaratList.map((s, idx) => (
+                            <li
+                              key={idx}
+                              className="flex items-start gap-2 text-[11px] font-medium leading-relaxed text-neutral-800"
+                            >
+                              <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 stroke-[2.5] text-[#111111]" />
+                              <span>
+                                {s.nama}
+                                {s.mandatory === 1 && (
+                                  <span className="ml-1 rounded border border-[#111111] bg-[#ff8fa3] px-1 py-0.5 text-[9px] font-extrabold text-[#111111]">
+                                    WAJIB
+                                  </span>
+                                )}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  )}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
     </div>

@@ -5,6 +5,7 @@ import type {
   FormasiPageResponse,
   FormasiQuery,
   MetaData,
+  PersyaratanRef,
   ProdiOption,
 } from "@/types/formasi";
 
@@ -61,6 +62,33 @@ export async function getMeta(): Promise<MetaData> {
   const value = await readLocalOrRemote<MetaData>("meta.json");
   metaCache = { value, loadedAt: now };
   return value;
+}
+
+export async function getInstansiPersyaratan(): Promise<
+  Record<string, PersyaratanRef[]>
+> {
+  const dataset = await getDataset();
+  const byInst = new Map<string, Set<string>>();
+
+  for (const item of dataset.data) {
+    let set = byInst.get(item.instansi);
+    if (!set) {
+      set = new Set<string>();
+      byInst.set(item.instansi, set);
+    }
+    for (const pid of item.persyaratan_ids ?? []) {
+      set.add(pid);
+    }
+  }
+
+  const result: Record<string, PersyaratanRef[]> = {};
+  for (const [inst, pids] of byInst.entries()) {
+    result[inst] = Array.from(pids)
+      .map((pid) => dataset.persyaratan_ref[pid])
+      .filter(Boolean)
+      .sort((a, b) => b.mandatory - a.mandatory || a.nama.localeCompare(b.nama, "id"));
+  }
+  return result;
 }
 
 export async function getAvailableProdi(opts: {
