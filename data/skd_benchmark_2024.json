@@ -1,7 +1,7 @@
 {
   "metadata": {
     "reference_cycle": "CPNS 2024",
-    "updated_at": "2026-12-01",
+    "updated_at": "2026-12-12",
     "metric_definition": "Angka terendah, median, dan tertinggi merujuk pada sebaran skor batas bawah (passing cutoff) peserta yang lolos ke tahap SKB per formasi pada CPNS 2024 (bukan hasil tebakan). Instansi tanpa data publik terverifikasi ditandai NO_DATA_2024.",
     "passing_grade_ref": "KepmenPAN-RB Nomor 321 Tahun 2024 (Skor Maksimal SKD: 550)"
   },
@@ -104,11 +104,11 @@
     },
     {
       "instansi": "Kementerian Kehutanan",
-      "status": "NO_DATA_2024",
+      "status": "EX_SPLIT_2024",
       "terendah_lolos": null,
-      "median_lolos": null,
+      "median_lolos": 366,
       "tertinggi_lolos": null,
-      "catatan": "Hasil pemekaran KLHK — belum tersedia rekapitulasi terverifikasi nilai SKD khusus Kemenhut 2024."
+      "catatan": "Mengacu data KLHK CPNS 2024 sebelum pemekaran (median batas lolos SKB 366; mayoritas formasi tembus di bawah 400)."
     },
     {
       "instansi": "Kementerian Koperasi",
@@ -120,11 +120,11 @@
     },
     {
       "instansi": "Badan Pusat Statistik",
-      "status": "NO_DATA_2024",
+      "status": "VERIFIED_2024",
       "terendah_lolos": null,
-      "median_lolos": null,
+      "median_lolos": 370,
       "tertinggi_lolos": null,
-      "catatan": "Belum tersedia rekapitulasi agregat terverifikasi nilai SKD CPNS BPS 2024."
+      "catatan": "Rekap batas lolos SKB CPNS BPS 2024 (median 370; rentang min/max belum dipublikasikan secara agregat)."
     },
     {
       "instansi": "Kementerian Kelautan dan Perikanan",
@@ -144,11 +144,11 @@
     },
     {
       "instansi": "Badan Siber dan Sandi Negara",
-      "status": "NO_DATA_2024",
+      "status": "VERIFIED_2024",
       "terendah_lolos": null,
-      "median_lolos": null,
+      "median_lolos": 359,
       "tertinggi_lolos": null,
-      "catatan": "Belum tersedia rekapitulasi agregat terverifikasi nilai SKD CPNS BSSN 2024."
+      "catatan": "Rekap batas lolos SKB CPNS BSSN 2024 (median 359; rentang min/max belum dipublikasikan secara agregat)."
     },
     {
       "instansi": "Kementerian Kesehatan",
@@ -168,11 +168,19 @@
     },
     {
       "instansi": "Kementerian Pendidikan Dasar dan Menengah",
-      "status": "NO_DATA_2024",
+      "status": "EX_SPLIT_2024",
       "terendah_lolos": null,
-      "median_lolos": null,
+      "median_lolos": 370,
       "tertinggi_lolos": null,
-      "catatan": "Hasil pemekaran Kemendikbudristek — belum tersedia rekapitulasi agregat terverifikasi nilai SKD khusus Kemendikdasmen 2024."
+      "catatan": "Mengacu data Kemendikbudristek CPNS 2024 sebelum pemekaran (7.931 formasi, median 370; 4.559 formasi tembus di bawah 400)."
+    },
+    {
+      "instansi": "Kementerian Pendidikan Tinggi, Sains, dan Teknologi",
+      "status": "EX_SPLIT_2024",
+      "terendah_lolos": null,
+      "median_lolos": 370,
+      "tertinggi_lolos": null,
+      "catatan": "Mengacu data Kemendikbudristek CPNS 2024 sebelum pemekaran (7.931 formasi, median 370; 4.559 formasi tembus di bawah 400)."
     },
     {
       "instansi": "Badan Intelijen Negara",

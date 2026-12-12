@@ -1,8 +1,8 @@
 {
   "metadata": {
     "cycle": "CPNS 2026 (Seleksi CASN Nasional 2026)",
-    "updated_at": "2026-12-02",
-    "total_instansi": 22,
+    "updated_at": "2026-12-12",
+    "total_instansi": 23,
     "notes": "Key 'instansi' cocok persis (exact match) dengan field 'instansi' pada endpoint https://api-rekrutmen.bkn.go.id/portal/api/spf."
   },
   "instansi": [
@@ -354,6 +354,23 @@
       ],
       "source_ref": "Pengumuman CPNS Badan Intelijen Negara 2026",
       "notes": "Instansi intelijen dengan seleksi ketat mencakup kesehatan fisik/jiwa, psikotes, kesamaptaan, dan TMI."
+    },
+    {
+      "instansi": "Kementerian Pendidikan Tinggi, Sains, dan Teknologi",
+      "formasi_count": 7254,
+      "kuota_total": 10456,
+      "skb_type": "CAT_PLUS_NON_CAT",
+      "cat_weight_pct": 80,
+      "non_cat_weight_pct": 20,
+      "non_cat_components": [
+        "Wawancara Daring via Video Conference (10%, tidak gugur, ~30 menit)",
+        "Praktik Mengajar / Microteaching Daring (10%, passing grade 12,5/25 — gugur, ~20 menit)"
+      ],
+      "eliminatory_tests": [
+        "Praktik Mengajar / Microteaching (wajib memenuhi passing grade minimal 12,5 dari 25)"
+      ],
+      "source_ref": "Pengumuman CPNS Kemdiktisaintek 2026 (kemdiktisaintek.go.id)",
+      "notes": "Skema khusus Jabatan Fungsional Dosen: CAT BKN 80% + Wawancara 10% + Microteaching 10% (gugur bila < 12,5)."
     }
   ]
 }

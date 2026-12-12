@@ -122,8 +122,9 @@ export function InstansiDirectory({ instansiList }: InstansiDirectoryProps) {
                 <div className="mt-2.5 text-[11px] font-semibold">
                   {skd.status !== "NO_DATA_2024" ? (
                     <span className="inline-flex items-center gap-1.5 rounded-md border border-[#111111] bg-[#7dd3fc]/40 px-2 py-0.5 font-mono text-[#111111]">
-                      SKD 2024: {skd.terendah_lolos}–{skd.tertinggi_lolos} (med{" "}
-                      {skd.median_lolos})
+                      {skd.terendah_lolos && skd.tertinggi_lolos
+                        ? `SKD 2024: ${skd.terendah_lolos}–${skd.tertinggi_lolos} (med ${skd.median_lolos})`
+                        : `SKD 2024: median ${skd.median_lolos}`}
                     </span>
                   ) : (
                     <span className="inline-flex items-center rounded-md border border-neutral-300 bg-neutral-100 px-2 py-0.5 text-neutral-600">

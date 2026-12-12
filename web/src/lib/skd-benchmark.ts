@@ -152,11 +152,11 @@ const BENCHMARK_2024: Record<string, SKDBenchmark> = {
     catatan: "Instansi baru — belum memiliki riwayat data nilai SKD CPNS 2024.",
   },
   "Kementerian Kehutanan": {
-    status: "NO_DATA_2024",
+    status: "EX_SPLIT_2024",
     terendah_lolos: null,
-    median_lolos: null,
+    median_lolos: 366,
     tertinggi_lolos: null,
-    catatan: "Hasil pemekaran KLHK — belum tersedia rekapitulasi terverifikasi nilai SKD khusus Kemenhut 2024.",
+    catatan: "Mengacu data KLHK CPNS 2024 sebelum pemekaran (median batas lolos SKB 366; mayoritas tembus di bawah 400).",
   },
   "Kementerian Koperasi": {
     status: "NO_DATA_2024",
@@ -166,11 +166,11 @@ const BENCHMARK_2024: Record<string, SKDBenchmark> = {
     catatan: "Hasil pemekaran KemenkopUKM — belum tersedia rekapitulasi terverifikasi nilai SKD khusus Kemenkop 2024.",
   },
   "Badan Pusat Statistik": {
-    status: "NO_DATA_2024",
+    status: "VERIFIED_2024",
     terendah_lolos: null,
-    median_lolos: null,
+    median_lolos: 370,
     tertinggi_lolos: null,
-    catatan: "Belum tersedia rekapitulasi agregat terverifikasi nilai SKD CPNS BPS 2024.",
+    catatan: "Rekap batas lolos SKB CPNS BPS 2024 (median 370; rentang min/max belum dipublikasikan secara agregat).",
   },
   "Kementerian Kelautan dan Perikanan": {
     status: "NO_DATA_2024",
@@ -187,11 +187,11 @@ const BENCHMARK_2024: Record<string, SKDBenchmark> = {
     catatan: "Belum tersedia rekapitulasi agregat terverifikasi nilai SKD CPNS Polri 2024.",
   },
   "Badan Siber dan Sandi Negara": {
-    status: "NO_DATA_2024",
+    status: "VERIFIED_2024",
     terendah_lolos: null,
-    median_lolos: null,
+    median_lolos: 359,
     tertinggi_lolos: null,
-    catatan: "Belum tersedia rekapitulasi agregat terverifikasi nilai SKD CPNS BSSN 2024.",
+    catatan: "Rekap batas lolos SKB CPNS BSSN 2024 (median 359; rentang min/max belum dipublikasikan secara agregat).",
   },
   "Kementerian Kesehatan": {
     status: "VERIFIED_2024",
@@ -208,11 +208,18 @@ const BENCHMARK_2024: Record<string, SKDBenchmark> = {
     catatan: "Mengacu data Kemenkumham CPNS 2024 sebelum pemekaran kementerian (skor tertinggi regional 478).",
   },
   "Kementerian Pendidikan Dasar dan Menengah": {
-    status: "NO_DATA_2024",
+    status: "EX_SPLIT_2024",
     terendah_lolos: null,
-    median_lolos: null,
+    median_lolos: 370,
     tertinggi_lolos: null,
-    catatan: "Hasil pemekaran Kemendikbudristek — belum tersedia rekapitulasi agregat terverifikasi khusus Kemendikdasmen 2024.",
+    catatan: "Mengacu data Kemendikbudristek CPNS 2024 sebelum pemekaran (7.931 formasi, median 370; 4.559 tembus < 400).",
+  },
+  "Kementerian Pendidikan Tinggi, Sains, dan Teknologi": {
+    status: "EX_SPLIT_2024",
+    terendah_lolos: null,
+    median_lolos: 370,
+    tertinggi_lolos: null,
+    catatan: "Mengacu data Kemendikbudristek CPNS 2024 sebelum pemekaran (7.931 formasi, median 370; 4.559 tembus < 400).",
   },
   "Badan Intelijen Negara": {
     status: "NO_DATA_2024",

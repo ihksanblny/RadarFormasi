@@ -23,8 +23,6 @@ type SKBFile struct {
 	Instansi []SKBEntry `json:"instansi"`
 }
 
-// ponytail: heuristic popularity baseline from BKN CPNS 2024 agency ratios (0-25 pts).
-// Upgrade path: recalibrate once BKN publishes live 2026 applicant counts.
 var instansiPopularity = map[string]float64{
 	"Kementerian Hukum":                        24,
 	"Kementerian Imigrasi dan Pemasyarakatan":  24,
@@ -36,8 +34,9 @@ var instansiPopularity = map[string]float64{
 	"Badan Pusat Statistik":                    18,
 	"Badan Pengawasan Keuangan dan Pembangunan": 18,
 	"Kementerian Luar Negeri":                  18,
-	"Kementerian Kesehatan":                    18,
-	"Kementerian Pendidikan Dasar dan Menengah": 17,
+	"Kementerian Kesehatan":                              18,
+	"Kementerian Pendidikan Dasar dan Menengah":          17,
+	"Kementerian Pendidikan Tinggi, Sains, dan Teknologi": 17,
 	"Kementerian Hak Asasi Manusia":            17,
 	"Badan Gizi Nasional":                      17,
 	"Badan Intelijen Negara":                   16,

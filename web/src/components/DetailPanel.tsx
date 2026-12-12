@@ -266,7 +266,7 @@ export function DetailPanel({
                               Terendah
                             </p>
                             <p className="font-mono text-sm font-extrabold text-[#111111]">
-                              {skd2024.terendah_lolos}
+                              {skd2024.terendah_lolos ?? "—"}
                             </p>
                           </div>
                           <div className="rounded-lg border-[1.5px] border-[#111111] bg-[#7dd3fc]/50 px-2 py-1.5">
@@ -274,7 +274,7 @@ export function DetailPanel({
                               Median
                             </p>
                             <p className="font-mono text-sm font-extrabold text-[#111111]">
-                              {skd2024.median_lolos}
+                              {skd2024.median_lolos ?? "—"}
                             </p>
                           </div>
                           <div className="rounded-lg border-[1.5px] border-[#111111] bg-[#ff8fa3]/50 px-2 py-1.5">
@@ -282,7 +282,7 @@ export function DetailPanel({
                               Tertinggi
                             </p>
                             <p className="font-mono text-sm font-extrabold text-[#111111]">
-                              {skd2024.tertinggi_lolos}
+                              {skd2024.tertinggi_lolos ?? "—"}
                             </p>
                           </div>
                         </div>
